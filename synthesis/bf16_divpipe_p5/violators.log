@@ -1,0 +1,199 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : fpu_bf16_wrapper
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 01:40:18 2026
+****************************************
+
+
+   max_delay/setup ('clk' group)
+
+                             Required        Actual
+   Endpoint                 Path Delay     Path Delay        Slack
+   -----------------------------------------------------------------
+   u_native_div/r_b_in_reg[7]/D
+                                4.63           8.22 r        -3.59  (VIOLATED)
+   u_native_div/r_b_in_reg[4]/D
+                                4.61           8.20 f        -3.59  (VIOLATED)
+   u_native_div/r_b_in_reg[2]/D
+                                4.61           8.20 f        -3.59  (VIOLATED)
+   u_native_div/r_b_in_reg[3]/D
+                                4.61           8.20 f        -3.59  (VIOLATED)
+   u_native_div/r_b_in_reg[1]/D
+                                4.61           8.19 f        -3.59  (VIOLATED)
+   u_native_div/r_b_in_reg[5]/D
+                                4.63           8.21 f        -3.58  (VIOLATED)
+   u_native_div/r_b_in_reg[6]/D
+                                4.64           8.21 r        -3.57  (VIOLATED)
+   u_native_div/r_b_in_reg[0]/D
+                                4.64           8.12 f        -3.48  (VIOLATED)
+   u_native_mul/stage2_reg[8]/D
+                                4.64           8.11 f        -3.47  (VIOLATED)
+   u_native_mul/stage2_reg[9]/D
+                                4.64           8.11 f        -3.47  (VIOLATED)
+   u_native_mul/stage2_reg[10]/D
+                                4.64           8.11 f        -3.47  (VIOLATED)
+   u_native_mul/stage2_reg[11]/D
+                                4.64           8.11 f        -3.47  (VIOLATED)
+   u_native_mul/stage2_reg[12]/D
+                                4.64           8.11 f        -3.47  (VIOLATED)
+   u_native_mul/stage2_reg[13]/D
+                                4.64           8.11 f        -3.47  (VIOLATED)
+   u_native_mul/stage2_reg[0]/D
+                                4.64           8.07 r        -3.43  (VIOLATED)
+   u_native_mul/stage2_reg[1]/D
+                                4.64           8.07 r        -3.43  (VIOLATED)
+   u_native_mul/stage2_reg[2]/D
+                                4.64           8.07 r        -3.43  (VIOLATED)
+   u_native_mul/stage2_reg[3]/D
+                                4.64           8.07 r        -3.43  (VIOLATED)
+   u_native_mul/stage2_reg[4]/D
+                                4.64           8.07 r        -3.43  (VIOLATED)
+   u_native_mul/stage2_reg[5]/D
+                                4.64           8.07 r        -3.43  (VIOLATED)
+   u_native_div/r_c_in_reg[3]/D
+                                4.61           8.00 f        -3.39  (VIOLATED)
+   u_native_div/r_c_in_reg[5]/D
+                                4.61           8.00 f        -3.39  (VIOLATED)
+   u_native_div/r_c_in_reg[6]/D
+                                4.61           8.00 f        -3.39  (VIOLATED)
+   u_native_div/r_c_in_reg[2]/D
+                                4.61           8.00 f        -3.39  (VIOLATED)
+   u_native_div/r_c_in_reg[7]/D
+                                4.61           8.00 f        -3.39  (VIOLATED)
+   u_native_div/r_c_in_reg[4]/D
+                                4.61           8.00 f        -3.39  (VIOLATED)
+   u_native_div/r_c_in_reg[1]/D
+                                4.61           8.00 f        -3.39  (VIOLATED)
+   u_native_mul/stage2_reg[14]/D
+                                4.63           8.01 r        -3.38  (VIOLATED)
+   u_native_mul/stage2_reg[7]/D
+                                4.61           7.98 f        -3.36  (VIOLATED)
+   u_native_mul/stage2_reg[6]/D
+                                4.61           7.97 f        -3.36  (VIOLATED)
+   u_native_mul/stage2_reg[18]/D
+                                4.64           7.96 f        -3.32  (VIOLATED)
+   u_native_div/q_b_in_reg[10]/D
+                                4.61           7.92 f        -3.31  (VIOLATED)
+   u_native_div/r_c_in_reg[0]/D
+                                4.64           7.87 f        -3.23  (VIOLATED)
+   u_native_mul/stage2_reg[17]/D
+                                4.64           7.84 r        -3.20  (VIOLATED)
+   u_native_div/q_c_in_reg[4]/D
+                                4.59           7.70 f        -3.11  (VIOLATED)
+   u_native_mul/stage2_reg[16]/D
+                                4.64           7.72 f        -3.09  (VIOLATED)
+   u_native_div/result_reg[7]/D
+                                4.64           7.26 r        -2.62  (VIOLATED)
+   u_native_div/result_reg[6]/D
+                                4.64           7.25 f        -2.61  (VIOLATED)
+   u_native_div/result_reg[14]/D
+                                4.63           7.22 f        -2.59  (VIOLATED)
+   u_native_div/result_reg[13]/D
+                                4.63           7.22 f        -2.59  (VIOLATED)
+   u_native_div/result_reg[11]/D
+                                4.63           7.22 f        -2.59  (VIOLATED)
+   u_native_div/result_reg[8]/D
+                                4.64           7.22 f        -2.58  (VIOLATED)
+   u_native_div/result_reg[12]/D
+                                4.64           7.22 f        -2.58  (VIOLATED)
+   u_native_div/result_reg[1]/D
+                                4.63           7.21 f        -2.58  (VIOLATED)
+   u_native_div/result_reg[2]/D
+                                4.63           7.21 f        -2.58  (VIOLATED)
+   u_native_div/result_reg[4]/D
+                                4.63           7.21 f        -2.58  (VIOLATED)
+   u_native_div/result_reg[5]/D
+                                4.63           7.21 f        -2.58  (VIOLATED)
+   u_native_div/result_reg[0]/D
+                                4.63           7.21 f        -2.58  (VIOLATED)
+   u_native_div/result_reg[3]/D
+                                4.63           7.21 f        -2.58  (VIOLATED)
+   u_native_div/result_reg[10]/D
+                                4.63           7.09 f        -2.47  (VIOLATED)
+   u_native_div/result_reg[9]/D
+                                4.63           7.09 f        -2.46  (VIOLATED)
+   u_native_div/q_b_in_reg[11]/D
+                                4.61           6.94 f        -2.33  (VIOLATED)
+   u_native_div/underflow_reg/D
+                                4.64           6.51 f        -1.86  (VIOLATED)
+   u_native_div/q_c_in_reg[5]/D
+                                4.60           6.27 f        -1.67  (VIOLATED)
+   u_native_div/q_b_in_reg[12]/D
+                                4.63           6.06 f        -1.43  (VIOLATED)
+   u_native_div/uexp_b_reg[11]/D
+                                4.61           5.94 f        -1.33  (VIOLATED)
+   u_native_div/inexact_reg/D
+                                4.65           5.90 r        -1.25  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[7]/D
+                                4.64           5.84 f        -1.20  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[0]/D
+                                4.64           5.84 r        -1.20  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[1]/D
+                                4.64           5.84 r        -1.20  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[2]/D
+                                4.64           5.84 r        -1.20  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[3]/D
+                                4.64           5.84 r        -1.20  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[4]/D
+                                4.64           5.84 r        -1.20  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[5]/D
+                                4.64           5.84 r        -1.20  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[14]/D
+                                4.64           5.81 f        -1.17  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[11]/D
+                                4.64           5.81 f        -1.17  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[13]/D
+                                4.64           5.81 f        -1.17  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[12]/D
+                                4.64           5.81 f        -1.17  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[8]/D
+                                4.64           5.81 f        -1.17  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[9]/D
+                                4.64           5.81 f        -1.17  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[10]/D
+                                4.64           5.81 f        -1.17  (VIOLATED)
+   u_native_div/overflow_reg/D
+                                4.65           5.79 r        -1.14  (VIOLATED)
+   u_native_div/uexp_b_reg[10]/D
+                                4.61           5.68 f        -1.07  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[6]/D
+                                4.63           5.54 f        -0.91  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[16]/D
+                                4.64           5.52 f        -0.88  (VIOLATED)
+   u_native_div/uexp_b_reg[9]/D
+                                4.61           5.42 f        -0.81  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[18]/D
+                                4.64           5.39 f        -0.76  (VIOLATED)
+   u_native_div/q_b_in_reg[13]/D
+                                4.63           5.19 f        -0.56  (VIOLATED)
+   u_native_addsub/sum_s2_reg[10]/D
+                                4.63           5.18 r        -0.55  (VIOLATED)
+   u_native_div/uexp_b_reg[8]/D
+                                4.61           5.16 f        -0.55  (VIOLATED)
+   u_native_addsub/stage3_packet_reg[17]/D
+                                4.62           5.10 f        -0.48  (VIOLATED)
+   u_native_addsub/sum_s2_reg[9]/D
+                                4.62           5.08 f        -0.45  (VIOLATED)
+   u_native_div/q_c_in_reg[6]/D
+                                4.61           4.93 f        -0.32  (VIOLATED)
+   u_native_div/uexp_b_reg[7]/D
+                                4.61           4.90 f        -0.29  (VIOLATED)
+   u_native_addsub/sum_s2_reg[8]/D
+                                4.62           4.82 f        -0.19  (VIOLATED)
+   u_native_div/uexp_b_reg[6]/D
+                                4.61           4.64 f        -0.03  (VIOLATED)
+
+
+   max_leakage_power
+
+                             Required        Actual
+   Design                   Leakage Power  Leakage Power     Slack
+   -----------------------------------------------------------------
+   fpu_bf16_wrapper             0.00       235346832.00   -235346832.00
+                                                                    (VIOLATED)
+
+
+1

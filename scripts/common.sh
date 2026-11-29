@@ -12,7 +12,9 @@ case "$DESIGN" in
         RTL="verilog/bf16_addsub_native.v verilog/bf16_mul_native.v verilog/bf16_div_native.v verilog/fpu_bf16_wrapper.v" ;;
   *) echo "DESIGN must be fp32 or bf16" >&2; exit 1 ;;
 esac
-SYN_DIR="synthesis/${DESIGN}_p${PERIOD}"
-SIM_DIR="sim/${DESIGN}_p${PERIOD}"
+TAG="${TAG:-}"            # e.g. TAG=_divpipe keeps new runs separate from old ones
+DEFINES="${DEFINES:-}"    # e.g. DEFINES=BF16_DIV_SINGLE_STAGE
+SYN_DIR="synthesis/${DESIGN}${TAG}_p${PERIOD}"
+SIM_DIR="sim/${DESIGN}${TAG}_p${PERIOD}"
 # SAED32 RVT cell simulation models (needed for gate-level simulation).
 SAED32_V="${SAED32_V:-/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/verilog/saed32nm.v}"

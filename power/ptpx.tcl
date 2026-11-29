@@ -6,14 +6,16 @@
 set REPO   [file normalize [file join [file dirname [info script]] ..]]
 set DESIGN [expr {[info exists env(DESIGN)] ? $env(DESIGN) : "fp32"}]
 set PERIOD [expr {[info exists env(PERIOD)] ? $env(PERIOD) : 40}]
-set SYN    "$REPO/synthesis/${DESIGN}_p${PERIOD}"
+set TAG    [expr {[info exists env(TAG)]    ? $env(TAG)    : ""}]
+set CORNER [expr {[info exists env(CORNER)] ? $env(CORNER) : "ss0p7v125c"}]
+set SYN    "$REPO/synthesis/${DESIGN}${TAG}_p${PERIOD}"
 set OUT    "$SYN/ptpx"
 file mkdir $OUT
 if {$DESIGN eq "fp32"} { set TOP fpu; set TB test_fp32_baseline } \
 else                   { set TOP fpu_bf16_wrapper; set TB test_bf16_streaming_golden }
-set VCD "$REPO/sim/${DESIGN}_p${PERIOD}/netlist.vcd"
+set VCD "$REPO/sim/${DESIGN}${TAG}_p${PERIOD}/netlist.vcd"
 
-set LIB "/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p7v125c.db"
+set LIB "/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_${CORNER}.db"
 set power_enable_analysis true
 set power_analysis_mode averaged
 set link_library [list "*" $LIB]

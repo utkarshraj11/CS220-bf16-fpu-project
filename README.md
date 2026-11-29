@@ -72,3 +72,55 @@ bash scripts/summary.sh
 bash run_bf16.sh golden      # exact-oracle vectors through the BF16 FPU
 bash run_bf16.sh accuracy    # BF16 vs FP32 error statistics
 ```
+
+## Final project: optimization 1, pipelined BF16 divider
+
+The midterm BF16 divider computed its whole result between clock edges 1 and 2
+(`numerator / norm_b` and `numerator % norm_b`), while pipeline stages 3 and 4
+only re-registered it. `verilog/bf16_div_native.v` now holds three bit-exact
+variants of `bf16_div_pipeline`, all with 4-cycle latency and 1 op/cycle:
+
+| Variant | Select with | How the 16-bit quotient is computed |
+|---|---|---|
+| Original (midterm) | `+define+BF16_DIV_SINGLE_STAGE` | one 24/8 divide in edge 1 -> 2; stages 3-4 only delay |
+| Restoring | `+define+BF16_DIV_RESTORING` | explicit restoring divider, 6/6/4 bits over the three windows |
+| **Two-digit (default)** | (none) | two 8-bit long-division digits with small 16/8 divides in edges 1 -> 2 and 2 -> 3, rounding in edge 3 -> 4 |
+
+The restoring variant is ~30% smaller but its serial 9-bit subtract chain made
+the first window slower than DC's DesignWare divider (fails 8.5 ns by 0.22 ns),
+so the default keeps DesignWare dividers and only splits the work.
+
+Verification (all variants bit-exact against the original):
+```bash
+iverilog -g2012 -o eq.vvp verilog/bf16_div_native.v test_bench/test_bf16_div_equiv.v && vvp eq.vvp   # 1,868,352 vectors
+# (VCS) vcs -full64 -sverilog -top test_bf16_div_equiv verilog/bf16_div_native.v test_bench/test_bf16_div_equiv.v -o simv_eq && ./simv_eq
+```
+All ten existing `test_bench/test_bf16_*.v` benches also pass unchanged.
+
+Measured results (SAED32 RVT, SS 0.7 V 125 C, same constraints; fmax = fastest
+period with setup slack >= 0; power from PrimeTime PX with the gate-level VCD of
+the 5,696-vector streaming golden test):
+
+| BF16 FPU | Original (midterm) | Two-digit divider (default) | Restoring divider |
+|---|---|---|---|
+| fmax | 8.5 ns / 117.6 MHz | **7.75 ns / 129.0 MHz** (+9.7%) | fails 8.5 ns by 0.22 ns |
+| Cell area | 13,279 | 16,004 (+20.5%) | 9,320 @ 8.5 ns (-30%) |
+| Power (PrimeTime) | 0.541 mW | 0.672 mW (+24%) | DC estimate 338 vs 405 uW (-17%) |
+| Energy / op | 4.60 pJ | 5.21 pJ (+13%) | - |
+| Gate-level sim | pass | pass @ 7.75 ns | - |
+
+`timing_per_unit.log` shows why the gain is capped: with the two-digit divider,
+the divider (first digit, ~7.1-7.3 ns) and the single-stage multiplier
+(~7.1-7.4 ns) are tied at every clock target, with add/sub ~0.7-0.9 ns behind.
+The multiplier needs the same split before fmax can improve further.
+
+Synthesis and power (same library, corner and constraints as the midterm runs;
+`TAG` keeps results in separate folders; BF16 runs also write
+`timing_per_unit.log` with the worst path into each unit):
+```bash
+DESIGN=bf16 TAG=_div2 bash scripts/syn.sh 8.5 7 6 5                                # default variant
+DESIGN=bf16 TAG=_divpipe DEFINES=BF16_DIV_RESTORING bash scripts/syn.sh 8.5         # restoring variant
+DESIGN=bf16 TAG=_divsingle DEFINES=BF16_DIV_SINGLE_STAGE bash scripts/syn.sh 8.5    # original
+DESIGN=bf16 TAG=_div2 PERIOD=<fmax> bash scripts/netlist_sim.sh
+DESIGN=bf16 TAG=_div2 PERIOD=<fmax> bash scripts/ptpx.sh
+```
