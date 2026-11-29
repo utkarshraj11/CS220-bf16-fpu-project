@@ -1,0 +1,1097 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 20
+Design : bf16_addsub_pipeline
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 15:02:01 2026
+****************************************
+
+Operating Conditions: ss0p7v125c   Library: saed32rvt_ss0p7v125c
+Wire Load Model Mode: enclosed
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[11]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U901/Y (NAND2X0_RVT)                     0.13       2.12 r
+  U934/Y (OA21X1_RVT)                      0.23       2.36 r
+  U535/Y (OR2X1_RVT)                       0.15       2.50 r
+  U534/Y (NAND3X0_RVT)                     0.13       2.64 f
+  U967/Y (XNOR2X2_RVT)                     0.27       2.90 r
+  U966/Y (NAND3X0_RVT)                     0.13       3.03 f
+  U603/Y (INVX1_RVT)                       0.09       3.12 r
+  U542/Y (AND3X1_RVT)                      0.20       3.32 r
+  U1017/Y (OR3X1_RVT)                      0.17       3.49 r
+  U1015/Y (OA22X1_RVT)                     0.18       3.67 r
+  U1014/Y (NAND3X0_RVT)                    0.09       3.76 f
+  stage3_packet_reg[11]/D (DFFX1_RVT)      0.00       3.76 f
+  data arrival time                                   3.76
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[11]/CLK (DFFX1_RVT)
+                                           0.00       1.80 r
+  library setup time                      -0.19       1.61
+  data required time                                  1.61
+  -----------------------------------------------------------
+  data required time                                  1.61
+  data arrival time                                  -3.76
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.15
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[12]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U901/Y (NAND2X0_RVT)                     0.13       2.12 r
+  U934/Y (OA21X1_RVT)                      0.23       2.36 r
+  U535/Y (OR2X1_RVT)                       0.15       2.50 r
+  U534/Y (NAND3X0_RVT)                     0.13       2.64 f
+  U967/Y (XNOR2X2_RVT)                     0.27       2.90 r
+  U966/Y (NAND3X0_RVT)                     0.13       3.03 f
+  U603/Y (INVX1_RVT)                       0.09       3.12 r
+  U542/Y (AND3X1_RVT)                      0.20       3.32 r
+  U1017/Y (OR3X1_RVT)                      0.17       3.49 r
+  U1026/Y (OA22X1_RVT)                     0.18       3.67 r
+  U1025/Y (NAND3X0_RVT)                    0.09       3.76 f
+  stage3_packet_reg[12]/D (DFFX1_RVT)      0.00       3.76 f
+  data arrival time                                   3.76
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[12]/CLK (DFFX1_RVT)
+                                           0.00       1.80 r
+  library setup time                      -0.19       1.61
+  data required time                                  1.61
+  -----------------------------------------------------------
+  data required time                                  1.61
+  data arrival time                                  -3.76
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.15
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[13]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U901/Y (NAND2X0_RVT)                     0.13       2.12 r
+  U934/Y (OA21X1_RVT)                      0.23       2.36 r
+  U535/Y (OR2X1_RVT)                       0.15       2.50 r
+  U534/Y (NAND3X0_RVT)                     0.13       2.64 f
+  U967/Y (XNOR2X2_RVT)                     0.27       2.90 r
+  U966/Y (NAND3X0_RVT)                     0.13       3.03 f
+  U603/Y (INVX1_RVT)                       0.09       3.12 r
+  U542/Y (AND3X1_RVT)                      0.20       3.32 r
+  U976/Y (OR2X2_RVT)                       0.18       3.50 r
+  U975/Y (OR2X1_RVT)                       0.14       3.64 r
+  U1099/Y (NAND4X0_RVT)                    0.10       3.74 f
+  stage3_packet_reg[13]/D (DFFX1_RVT)      0.00       3.74 f
+  data arrival time                                   3.74
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[13]/CLK (DFFX1_RVT)
+                                           0.00       1.80 r
+  library setup time                      -0.20       1.60
+  data required time                                  1.60
+  -----------------------------------------------------------
+  data required time                                  1.60
+  data arrival time                                  -3.74
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.14
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[10]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U901/Y (NAND2X0_RVT)                     0.13       2.12 r
+  U934/Y (OA21X1_RVT)                      0.23       2.36 r
+  U535/Y (OR2X1_RVT)                       0.15       2.50 r
+  U534/Y (NAND3X0_RVT)                     0.13       2.64 f
+  U967/Y (XNOR2X2_RVT)                     0.27       2.90 r
+  U966/Y (NAND3X0_RVT)                     0.13       3.03 f
+  U603/Y (INVX1_RVT)                       0.09       3.12 r
+  U542/Y (AND3X1_RVT)                      0.20       3.32 r
+  U976/Y (OR2X2_RVT)                       0.18       3.50 r
+  U654/Y (OR2X1_RVT)                       0.14       3.64 r
+  U539/Y (NAND4X0_RVT)                     0.10       3.74 f
+  stage3_packet_reg[10]/D (DFFX1_RVT)      0.00       3.74 f
+  data arrival time                                   3.74
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[10]/CLK (DFFX1_RVT)
+                                           0.00       1.80 r
+  library setup time                      -0.20       1.60
+  data required time                                  1.60
+  -----------------------------------------------------------
+  data required time                                  1.60
+  data arrival time                                  -3.74
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.14
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[6]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U901/Y (NAND2X0_RVT)                     0.13       2.12 r
+  U934/Y (OA21X1_RVT)                      0.23       2.36 r
+  U535/Y (OR2X1_RVT)                       0.15       2.50 r
+  U534/Y (NAND3X0_RVT)                     0.13       2.64 f
+  U967/Y (XNOR2X2_RVT)                     0.27       2.90 r
+  U966/Y (NAND3X0_RVT)                     0.13       3.03 f
+  U603/Y (INVX1_RVT)                       0.09       3.12 r
+  U538/Y (AND2X1_RVT)                      0.13       3.26 r
+  U881/Y (AO22X1_RVT)                      0.18       3.44 r
+  U658/Y (AND2X1_RVT)                      0.20       3.64 r
+  U537/Y (OR2X1_RVT)                       0.15       3.79 r
+  stage3_packet_reg[6]/D (DFFX1_RVT)       0.00       3.79 r
+  data arrival time                                   3.79
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[6]/CLK (DFFX1_RVT)     0.00       1.80 r
+  library setup time                      -0.15       1.65
+  data required time                                  1.65
+  -----------------------------------------------------------
+  data required time                                  1.65
+  data arrival time                                  -3.79
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.14
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[9]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U984/Y (INVX2_RVT)                       0.07       1.58 f
+  U993/Y (AO22X1_RVT)                      0.17       1.75 f
+  U923/Y (OR2X2_RVT)                       0.19       1.93 f
+  U952/Y (XNOR2X2_RVT)                     0.23       2.16 r
+  U905/Y (OR2X2_RVT)                       0.14       2.30 r
+  U907/Y (INVX2_RVT)                       0.04       2.34 f
+  U908/Y (OA21X1_RVT)                      0.19       2.54 f
+  U869/Y (AND2X1_RVT)                      0.16       2.70 f
+  U868/Y (OA21X1_RVT)                      0.20       2.90 f
+  U929/Y (XNOR2X2_RVT)                     0.22       3.12 f
+  U928/Y (OA21X1_RVT)                      0.18       3.30 f
+  U1082/Y (OR3X1_RVT)                      0.24       3.55 f
+  U1580/Y (AND2X1_RVT)                     0.15       3.70 f
+  U973/Y (NAND3X0_RVT)                     0.08       3.77 r
+  stage3_packet_reg[9]/D (DFFX1_RVT)       0.00       3.77 r
+  data arrival time                                   3.77
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[9]/CLK (DFFX1_RVT)     0.00       1.80 r
+  library setup time                      -0.17       1.63
+  data required time                                  1.63
+  -----------------------------------------------------------
+  data required time                                  1.63
+  data arrival time                                  -3.77
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.14
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[8]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U984/Y (INVX2_RVT)                       0.07       1.58 f
+  U993/Y (AO22X1_RVT)                      0.17       1.75 f
+  U923/Y (OR2X2_RVT)                       0.19       1.93 f
+  U952/Y (XNOR2X2_RVT)                     0.23       2.16 r
+  U905/Y (OR2X2_RVT)                       0.14       2.30 r
+  U907/Y (INVX2_RVT)                       0.04       2.34 f
+  U908/Y (OA21X1_RVT)                      0.19       2.54 f
+  U869/Y (AND2X1_RVT)                      0.16       2.70 f
+  U868/Y (OA21X1_RVT)                      0.20       2.90 f
+  U929/Y (XNOR2X2_RVT)                     0.22       3.12 f
+  U928/Y (OA21X1_RVT)                      0.18       3.30 f
+  U1082/Y (OR3X1_RVT)                      0.24       3.55 f
+  U551/Y (AND2X1_RVT)                      0.15       3.70 f
+  U540/Y (NAND3X0_RVT)                     0.08       3.77 r
+  stage3_packet_reg[8]/D (DFFX1_RVT)       0.00       3.77 r
+  data arrival time                                   3.77
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[8]/CLK (DFFX1_RVT)     0.00       1.80 r
+  library setup time                      -0.17       1.63
+  data required time                                  1.63
+  -----------------------------------------------------------
+  data required time                                  1.63
+  data arrival time                                  -3.77
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.14
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U901/Y (NAND2X0_RVT)                     0.13       2.12 r
+  U934/Y (OA21X1_RVT)                      0.23       2.36 r
+  U535/Y (OR2X1_RVT)                       0.15       2.50 r
+  U534/Y (NAND3X0_RVT)                     0.13       2.64 f
+  U967/Y (XNOR2X2_RVT)                     0.27       2.90 r
+  U966/Y (NAND3X0_RVT)                     0.13       3.03 f
+  U603/Y (INVX1_RVT)                       0.09       3.12 r
+  U538/Y (AND2X1_RVT)                      0.13       3.26 r
+  U881/Y (AO22X1_RVT)                      0.18       3.44 r
+  U658/Y (AND2X1_RVT)                      0.20       3.64 r
+  U1008/Y (AO21X1_RVT)                     0.14       3.78 r
+  stage3_packet_reg[0]/D (DFFX1_RVT)       0.00       3.78 r
+  data arrival time                                   3.78
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[0]/CLK (DFFX1_RVT)     0.00       1.80 r
+  library setup time                      -0.16       1.64
+  data required time                                  1.64
+  -----------------------------------------------------------
+  data required time                                  1.64
+  data arrival time                                  -3.78
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.13
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U901/Y (NAND2X0_RVT)                     0.13       2.12 r
+  U934/Y (OA21X1_RVT)                      0.23       2.36 r
+  U535/Y (OR2X1_RVT)                       0.15       2.50 r
+  U534/Y (NAND3X0_RVT)                     0.13       2.64 f
+  U967/Y (XNOR2X2_RVT)                     0.27       2.90 r
+  U966/Y (NAND3X0_RVT)                     0.13       3.03 f
+  U603/Y (INVX1_RVT)                       0.09       3.12 r
+  U538/Y (AND2X1_RVT)                      0.13       3.26 r
+  U881/Y (AO22X1_RVT)                      0.18       3.44 r
+  U658/Y (AND2X1_RVT)                      0.20       3.64 r
+  U1006/Y (AO21X1_RVT)                     0.14       3.78 r
+  stage3_packet_reg[1]/D (DFFX1_RVT)       0.00       3.78 r
+  data arrival time                                   3.78
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[1]/CLK (DFFX1_RVT)     0.00       1.80 r
+  library setup time                      -0.16       1.64
+  data required time                                  1.64
+  -----------------------------------------------------------
+  data required time                                  1.64
+  data arrival time                                  -3.78
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.13
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U901/Y (NAND2X0_RVT)                     0.13       2.12 r
+  U934/Y (OA21X1_RVT)                      0.23       2.36 r
+  U535/Y (OR2X1_RVT)                       0.15       2.50 r
+  U534/Y (NAND3X0_RVT)                     0.13       2.64 f
+  U967/Y (XNOR2X2_RVT)                     0.27       2.90 r
+  U966/Y (NAND3X0_RVT)                     0.13       3.03 f
+  U603/Y (INVX1_RVT)                       0.09       3.12 r
+  U538/Y (AND2X1_RVT)                      0.13       3.26 r
+  U881/Y (AO22X1_RVT)                      0.18       3.44 r
+  U658/Y (AND2X1_RVT)                      0.20       3.64 r
+  U1005/Y (AO21X1_RVT)                     0.14       3.78 r
+  stage3_packet_reg[2]/D (DFFX1_RVT)       0.00       3.78 r
+  data arrival time                                   3.78
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[2]/CLK (DFFX1_RVT)     0.00       1.80 r
+  library setup time                      -0.16       1.64
+  data required time                                  1.64
+  -----------------------------------------------------------
+  data required time                                  1.64
+  data arrival time                                  -3.78
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.13
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[3]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U901/Y (NAND2X0_RVT)                     0.13       2.12 r
+  U934/Y (OA21X1_RVT)                      0.23       2.36 r
+  U535/Y (OR2X1_RVT)                       0.15       2.50 r
+  U534/Y (NAND3X0_RVT)                     0.13       2.64 f
+  U967/Y (XNOR2X2_RVT)                     0.27       2.90 r
+  U966/Y (NAND3X0_RVT)                     0.13       3.03 f
+  U603/Y (INVX1_RVT)                       0.09       3.12 r
+  U538/Y (AND2X1_RVT)                      0.13       3.26 r
+  U881/Y (AO22X1_RVT)                      0.18       3.44 r
+  U658/Y (AND2X1_RVT)                      0.20       3.64 r
+  U1007/Y (AO21X1_RVT)                     0.14       3.78 r
+  stage3_packet_reg[3]/D (DFFX1_RVT)       0.00       3.78 r
+  data arrival time                                   3.78
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[3]/CLK (DFFX1_RVT)     0.00       1.80 r
+  library setup time                      -0.16       1.64
+  data required time                                  1.64
+  -----------------------------------------------------------
+  data required time                                  1.64
+  data arrival time                                  -3.78
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.13
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[4]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U901/Y (NAND2X0_RVT)                     0.13       2.12 r
+  U934/Y (OA21X1_RVT)                      0.23       2.36 r
+  U535/Y (OR2X1_RVT)                       0.15       2.50 r
+  U534/Y (NAND3X0_RVT)                     0.13       2.64 f
+  U967/Y (XNOR2X2_RVT)                     0.27       2.90 r
+  U966/Y (NAND3X0_RVT)                     0.13       3.03 f
+  U603/Y (INVX1_RVT)                       0.09       3.12 r
+  U538/Y (AND2X1_RVT)                      0.13       3.26 r
+  U881/Y (AO22X1_RVT)                      0.18       3.44 r
+  U658/Y (AND2X1_RVT)                      0.20       3.64 r
+  U1004/Y (AO21X1_RVT)                     0.14       3.78 r
+  stage3_packet_reg[4]/D (DFFX1_RVT)       0.00       3.78 r
+  data arrival time                                   3.78
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[4]/CLK (DFFX1_RVT)     0.00       1.80 r
+  library setup time                      -0.16       1.64
+  data required time                                  1.64
+  -----------------------------------------------------------
+  data required time                                  1.64
+  data arrival time                                  -3.78
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.13
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[5]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U901/Y (NAND2X0_RVT)                     0.13       2.12 r
+  U934/Y (OA21X1_RVT)                      0.23       2.36 r
+  U535/Y (OR2X1_RVT)                       0.15       2.50 r
+  U534/Y (NAND3X0_RVT)                     0.13       2.64 f
+  U967/Y (XNOR2X2_RVT)                     0.27       2.90 r
+  U966/Y (NAND3X0_RVT)                     0.13       3.03 f
+  U603/Y (INVX1_RVT)                       0.09       3.12 r
+  U538/Y (AND2X1_RVT)                      0.13       3.26 r
+  U881/Y (AO22X1_RVT)                      0.18       3.44 r
+  U658/Y (AND2X1_RVT)                      0.20       3.64 r
+  U1009/Y (AO21X1_RVT)                     0.14       3.78 r
+  stage3_packet_reg[5]/D (DFFX1_RVT)       0.00       3.78 r
+  data arrival time                                   3.78
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[5]/CLK (DFFX1_RVT)     0.00       1.80 r
+  library setup time                      -0.16       1.64
+  data required time                                  1.64
+  -----------------------------------------------------------
+  data required time                                  1.64
+  data arrival time                                  -3.78
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.13
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[17]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U984/Y (INVX2_RVT)                       0.07       1.58 f
+  U993/Y (AO22X1_RVT)                      0.17       1.75 f
+  U923/Y (OR2X2_RVT)                       0.19       1.93 f
+  U952/Y (XNOR2X2_RVT)                     0.23       2.16 r
+  U905/Y (OR2X2_RVT)                       0.14       2.30 r
+  U907/Y (INVX2_RVT)                       0.04       2.34 f
+  U908/Y (OA21X1_RVT)                      0.19       2.54 f
+  U869/Y (AND2X1_RVT)                      0.16       2.70 f
+  U868/Y (OA21X1_RVT)                      0.20       2.90 f
+  U929/Y (XNOR2X2_RVT)                     0.22       3.12 f
+  U928/Y (OA21X1_RVT)                      0.18       3.30 f
+  U1082/Y (OR3X1_RVT)                      0.24       3.55 f
+  U962/Y (INVX2_RVT)                       0.08       3.62 r
+  U961/Y (INVX2_RVT)                       0.05       3.67 f
+  U1485/Y (NAND2X0_RVT)                    0.09       3.76 r
+  stage3_packet_reg[17]/D (DFFX1_RVT)      0.00       3.76 r
+  data arrival time                                   3.76
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[17]/CLK (DFFX1_RVT)
+                                           0.00       1.80 r
+  library setup time                      -0.17       1.63
+  data required time                                  1.63
+  -----------------------------------------------------------
+  data required time                                  1.63
+  data arrival time                                  -3.76
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.13
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[7]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U901/Y (NAND2X0_RVT)                     0.13       2.12 r
+  U934/Y (OA21X1_RVT)                      0.23       2.36 r
+  U535/Y (OR2X1_RVT)                       0.15       2.50 r
+  U534/Y (NAND3X0_RVT)                     0.13       2.64 f
+  U967/Y (XNOR2X2_RVT)                     0.27       2.90 r
+  U966/Y (NAND3X0_RVT)                     0.13       3.03 f
+  U603/Y (INVX1_RVT)                       0.09       3.12 r
+  U542/Y (AND3X1_RVT)                      0.20       3.32 r
+  U1083/Y (NAND2X0_RVT)                    0.08       3.40 f
+  U1052/Y (OA21X1_RVT)                     0.16       3.56 f
+  U1049/Y (AO21X1_RVT)                     0.19       3.75 f
+  stage3_packet_reg[7]/D (DFFX1_RVT)       0.00       3.75 f
+  data arrival time                                   3.75
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[7]/CLK (DFFX1_RVT)     0.00       1.80 r
+  library setup time                      -0.17       1.63
+  data required time                                  1.63
+  -----------------------------------------------------------
+  data required time                                  1.63
+  data arrival time                                  -3.75
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.12
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[14]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U901/Y (NAND2X0_RVT)                     0.13       2.12 r
+  U934/Y (OA21X1_RVT)                      0.23       2.36 r
+  U535/Y (OR2X1_RVT)                       0.15       2.50 r
+  U534/Y (NAND3X0_RVT)                     0.13       2.64 f
+  U967/Y (XNOR2X2_RVT)                     0.27       2.90 r
+  U966/Y (NAND3X0_RVT)                     0.13       3.03 f
+  U603/Y (INVX1_RVT)                       0.09       3.12 r
+  U538/Y (AND2X1_RVT)                      0.13       3.26 r
+  U881/Y (AO22X1_RVT)                      0.18       3.44 r
+  U880/Y (OR2X1_RVT)                       0.16       3.60 r
+  U552/Y (INVX2_RVT)                       0.06       3.66 f
+  U1111/Y (NAND3X0_RVT)                    0.08       3.74 r
+  stage3_packet_reg[14]/D (DFFX1_RVT)      0.00       3.74 r
+  data arrival time                                   3.74
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[14]/CLK (DFFX1_RVT)
+                                           0.00       1.80 r
+  library setup time                      -0.17       1.63
+  data required time                                  1.63
+  -----------------------------------------------------------
+  data required time                                  1.63
+  data arrival time                                  -3.74
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.11
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[16]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U584/Y (INVX1_RVT)                       0.08       2.07 r
+  U918/Y (AO21X1_RVT)                      0.21       2.28 r
+  U554/Y (NBUFFX4_RVT)                     0.14       2.42 r
+  U549/Y (OA21X1_RVT)                      0.16       2.58 r
+  U1039/Y (NOR3X0_RVT)                     0.19       2.77 f
+  U1037/Y (OR3X1_RVT)                      0.22       3.00 f
+  U1036/Y (AND2X1_RVT)                     0.17       3.16 f
+  U1063/Y (AND2X1_RVT)                     0.13       3.30 f
+  U1062/Y (AND2X1_RVT)                     0.14       3.43 f
+  U1576/Y (NAND2X0_RVT)                    0.09       3.53 r
+  U1110/Y (NOR2X0_RVT)                     0.19       3.72 f
+  stage3_packet_reg[16]/D (DFFX1_RVT)      0.00       3.72 f
+  data arrival time                                   3.72
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[16]/CLK (DFFX1_RVT)
+                                           0.00       1.80 r
+  library setup time                      -0.16       1.64
+  data required time                                  1.64
+  -----------------------------------------------------------
+  data required time                                  1.64
+  data arrival time                                  -3.72
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -2.07
+
+
+  Startpoint: sum_s2_reg[11]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage3_packet_reg[18]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  sum_s2_reg[11]/CLK (DFFX2_RVT)           0.00       0.00 r
+  sum_s2_reg[11]/Q (DFFX2_RVT)             0.43       0.43 r
+  U1031/Y (MUX21X2_RVT)                    0.30       0.72 f
+  U1042/Y (AND2X1_RVT)                     0.17       0.89 f
+  U970/Y (INVX1_RVT)                       0.06       0.96 r
+  U1071/Y (NAND3X0_RVT)                    0.09       1.04 f
+  U1070/Y (AND2X1_RVT)                     0.15       1.19 f
+  U1068/Y (NAND4X0_RVT)                    0.09       1.28 r
+  U986/Y (AND3X1_RVT)                      0.22       1.51 r
+  U993/Y (AO22X1_RVT)                      0.24       1.75 r
+  U902/Y (XNOR2X2_RVT)                     0.24       1.99 f
+  U901/Y (NAND2X0_RVT)                     0.13       2.12 r
+  U934/Y (OA21X1_RVT)                      0.23       2.36 r
+  U535/Y (OR2X1_RVT)                       0.15       2.50 r
+  U534/Y (NAND3X0_RVT)                     0.13       2.64 f
+  U967/Y (XNOR2X2_RVT)                     0.27       2.90 r
+  U966/Y (NAND3X0_RVT)                     0.13       3.03 f
+  U603/Y (INVX1_RVT)                       0.09       3.12 r
+  U538/Y (AND2X1_RVT)                      0.13       3.26 r
+  U881/Y (AO22X1_RVT)                      0.18       3.44 r
+  U1109/Y (OR2X1_RVT)                      0.15       3.58 r
+  stage3_packet_reg[18]/D (DFFX1_RVT)      0.00       3.58 r
+  data arrival time                                   3.58
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  stage3_packet_reg[18]/CLK (DFFX1_RVT)
+                                           0.00       1.80 r
+  library setup time                      -0.15       1.65
+  data required time                                  1.65
+  -----------------------------------------------------------
+  data required time                                  1.65
+  data arrival time                                  -3.58
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -1.93
+
+
+  Startpoint: opa[8] (input port clocked by clk)
+  Endpoint: aligned_b_s1_reg[4]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     0.10       0.10 f
+  opa[8] (in)                              0.00       0.10 f
+  U1214/Y (OR4X1_RVT)                      0.37       0.47 f
+  U854/Y (NOR3X0_RVT)                      0.27       0.74 r
+  U1215/Y (OR2X1_RVT)                      0.17       0.91 r
+  U816/Y (INVX1_RVT)                       0.07       0.98 f
+  U799/Y (NOR2X0_RVT)                      0.21       1.19 r
+  U769/Y (INVX0_RVT)                       0.05       1.24 f
+  U1221/Y (AOI21X1_RVT)                    0.25       1.49 r
+  U585/Y (OAI21X2_RVT)                     0.25       1.75 f
+  U598/Y (XNOR2X2_RVT)                     0.21       1.96 f
+  U625/Y (OR4X1_RVT)                       0.31       2.27 f
+  U1237/Y (OR2X1_RVT)                      0.15       2.43 f
+  U1331/Y (NOR3X0_RVT)                     0.23       2.66 r
+  U1332/Y (OR2X2_RVT)                      0.17       2.83 r
+  U717/Y (OR3X1_RVT)                       0.20       3.03 r
+  U1476/Y (OAI22X1_RVT)                    0.20       3.23 f
+  U1477/Y (AO21X1_RVT)                     0.11       3.34 f
+  aligned_b_s1_reg[4]/D (DFFX1_RVT)        0.00       3.34 f
+  data arrival time                                   3.34
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  aligned_b_s1_reg[4]/CLK (DFFX1_RVT)      0.00       1.80 r
+  library setup time                      -0.17       1.63
+  data required time                                  1.63
+  -----------------------------------------------------------
+  data required time                                  1.63
+  data arrival time                                  -3.34
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -1.71
+
+
+  Startpoint: opa[8] (input port clocked by clk)
+  Endpoint: aligned_b_s1_reg[6]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bf16_addsub_pipeline
+                     8000                  saed32rvt_ss0p7v125c
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     0.10       0.10 f
+  opa[8] (in)                              0.00       0.10 f
+  U1214/Y (OR4X1_RVT)                      0.37       0.47 f
+  U854/Y (NOR3X0_RVT)                      0.27       0.74 r
+  U1215/Y (OR2X1_RVT)                      0.17       0.91 r
+  U816/Y (INVX1_RVT)                       0.07       0.98 f
+  U799/Y (NOR2X0_RVT)                      0.21       1.19 r
+  U769/Y (INVX0_RVT)                       0.05       1.24 f
+  U1221/Y (AOI21X1_RVT)                    0.25       1.49 r
+  U585/Y (OAI21X2_RVT)                     0.25       1.75 f
+  U598/Y (XNOR2X2_RVT)                     0.21       1.96 f
+  U625/Y (OR4X1_RVT)                       0.31       2.27 f
+  U1237/Y (OR2X1_RVT)                      0.15       2.43 f
+  U1331/Y (NOR3X0_RVT)                     0.23       2.66 r
+  U1332/Y (OR2X2_RVT)                      0.17       2.83 r
+  U717/Y (OR3X1_RVT)                       0.20       3.03 r
+  U1478/Y (OAI22X1_RVT)                    0.20       3.23 f
+  U1479/Y (AO21X1_RVT)                     0.11       3.34 f
+  aligned_b_s1_reg[6]/D (DFFX1_RVT)        0.00       3.34 f
+  data arrival time                                   3.34
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.20       1.80
+  aligned_b_s1_reg[6]/CLK (DFFX1_RVT)      0.00       1.80 r
+  library setup time                      -0.17       1.63
+  data required time                                  1.63
+  -----------------------------------------------------------
+  data required time                                  1.63
+  data arrival time                                  -3.34
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -1.71
+
+
+1

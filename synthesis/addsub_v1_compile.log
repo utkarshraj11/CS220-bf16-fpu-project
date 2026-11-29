@@ -1,0 +1,469 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid this.
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+              Version W-2024.09-SP5-4 for linux64 - Sep 10, 2025 
+
+                    Copyright (c) 1988 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+Current time:       Sun Nov 29 15:22:58 2026
+Hostname:           bender.engr.ucr.edu
+CPU Model:          Intel(R) Xeon(R) Gold 5215 CPU @ 2.50GHz
+CPU Details:        Cores = 40 : Sockets = 2 : Cache Size = 14080 KB : Freq = 2.50 GHz
+OS:                 Linux 4.18.0-553.172.1.el8_10.x86_64
+RAM:                251 GB (Free  47 GB)
+Swap:                 3 GB (Free   3 GB)
+Work Filesystem:    /home/cegrad mounted to toaster:/home/grad/ce
+Tmp Filesystem:     / mounted to /dev/md125
+Work Disk:          6745 GB (Free 3286 GB)
+Tmp Disk:           888 GB (Free 168 GB)
+
+CPU Load: 23%, Ram Free: 47 GB, Swap Free: 3 GB, Work Disk Free: 3286 GB, Tmp Disk Free: 168 GB
+# *** BF16 ADDSUB SYNTHESIS ***
+set RTL_DIR "[pwd]/verilog"
+/home/cegrad/spete020/cs220_final_project/bf16_addsub_opt_synth/verilog
+set REPORT_DIR "[pwd]/synthesis/addsub_v1_reports"
+/home/cegrad/spete020/cs220_final_project/bf16_addsub_opt_synth/synthesis/addsub_v1_reports
+file mkdir $REPORT_DIR
+file mkdir "$REPORT_DIR/work"
+define_design_lib WORK -path "$REPORT_DIR/work"
+1
+# technology library
+set LIB "/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p7v125c.db"
+/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p7v125c.db
+set_app_var target_library [list $LIB]
+/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p7v125c.db
+set_app_var link_library [list "*" $LIB]
+* /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p7v125c.db
+# load our native BF16 AddSub implementation
+analyze -format verilog "$RTL_DIR/bf16_addsub_native.v"
+Running PRESTO HDLC
+Compiling source file /home/cegrad/spete020/cs220_final_project/bf16_addsub_opt_synth/verilog/bf16_addsub_native.v
+Presto compilation completed successfully.
+Loading db file '/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p7v125c.db'
+1
+elaborate bf16_addsub_pipeline
+Loading db file '/usr/local/synopsys/syn/W-2024.09-SP5-4/libraries/syn/gtech.db'
+Loading db file '/usr/local/synopsys/syn/W-2024.09-SP5-4/libraries/syn/standard.sldb'
+  Loading link library 'saed32rvt_ss0p7v125c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Warning:  /home/cegrad/spete020/cs220_final_project/bf16_addsub_opt_synth/verilog/bf16_addsub_native.v:256: signed to unsigned conversion occurs. (VER-318)
+
+Statistics for case statements in always block in file
+	'/home/cegrad/spete020/cs220_final_project/bf16_addsub_opt_synth/verilog/bf16_addsub_native.v'
+============================================================
+|    Line    |  full/ parallel  |      block location      |
+============================================================
+|    268     |    auto/auto     | always block at line 389 |
+|    448     |    auto/auto     | always block at line 424 |
+============================================================
+
+Inferred memory devices in process in routine 'bf16_addsub_pipeline' in file
+	 /home/cegrad/spete020/cs220_final_project/bf16_addsub_opt_synth/verilog/bf16_addsub_native.v'.
+=====================================================================================
+|     Register Name      |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+=====================================================================================
+|      inexact_reg       | Flip-flop |   1   |  N  | N  | None  | None  | N  | 497  |
+|      overflow_reg      | Flip-flop |   1   |  N  | N  | None  | None  | N  | 497  |
+|     underflow_reg      | Flip-flop |   1   |  N  | N  | None  | None  | N  | 497  |
+| special_result_s2_reg  | Flip-flop |  16   |  Y  | N  | None  | None  | N  | 497  |
+| special_invalid_s2_reg | Flip-flop |   1   |  N  | N  | None  | None  | N  | 497  |
+|     special_s2_reg     | Flip-flop |   1   |  N  | N  | None  | None  | N  | 497  |
+|      mode_s2_reg       | Flip-flop |   2   |  Y  | N  | None  | None  | N  | 497  |
+|      sign_s2_reg       | Flip-flop |   1   |  N  | N  | None  | None  | N  | 497  |
+|       sum_s2_reg       | Flip-flop |  12   |  Y  | N  | None  | None  | N  | 497  |
+| special_result_s1_reg  | Flip-flop |  16   |  Y  | N  | None  | None  | N  | 497  |
+| special_invalid_s1_reg | Flip-flop |   1   |  N  | N  | None  | None  | N  | 497  |
+|       exp_s1_reg       | Flip-flop |   9   |  Y  | N  | None  | None  | N  | 497  |
+|      mode_s1_reg       | Flip-flop |   2   |  Y  | N  | None  | None  | N  | 497  |
+|     special_s1_reg     | Flip-flop |   1   |  N  | N  | None  | None  | N  | 497  |
+|    aligned_a_s1_reg    | Flip-flop |  11   |  Y  | N  | None  | None  | N  | 497  |
+|    aligned_b_s1_reg    | Flip-flop |  11   |  Y  | N  | None  | None  | N  | 497  |
+|     sign_a_s1_reg      | Flip-flop |   1   |  N  | N  | None  | None  | N  | 497  |
+|     sign_b_s1_reg      | Flip-flop |   1   |  N  | N  | None  | None  | N  | 497  |
+|       exp_s2_reg       | Flip-flop |   9   |  Y  | N  | None  | None  | N  | 497  |
+|    magnitude_s3_reg    | Flip-flop |  11   |  Y  | N  | None  | None  | N  | 497  |
+|       exp_s3_reg       | Flip-flop |   9   |  Y  | N  | None  | None  | N  | 497  |
+|      sign_s3_reg       | Flip-flop |   1   |  N  | N  | None  | None  | N  | 497  |
+|      mode_s3_reg       | Flip-flop |   2   |  Y  | N  | None  | None  | N  | 497  |
+|     bypass_s3_reg      | Flip-flop |   1   |  N  | N  | None  | None  | N  | 497  |
+| bypass_invalid_s3_reg  | Flip-flop |   1   |  N  | N  | None  | None  | N  | 497  |
+|  bypass_result_s3_reg  | Flip-flop |  16   |  Y  | N  | None  | None  | N  | 497  |
+|       result_reg       | Flip-flop |  16   |  Y  | N  | None  | None  | N  | 497  |
+|      invalid_reg       | Flip-flop |   1   |  N  | N  | None  | None  | N  | 497  |
+=====================================================================================
+Presto compilation completed successfully. (bf16_addsub_pipeline)
+Module: bf16_addsub_pipeline, Ports: 56, Input: 36, Output: 20, Inout: 0
+Module: bf16_addsub_pipeline, Registers: 156, Async set/reset: 0, Sync set/reset: 0
+Information: Module bf16_addsub_pipeline report end. (ELAB-965)
+Elaborated 1 design.
+Current design is now 'bf16_addsub_pipeline'.
+1
+current_design bf16_addsub_pipeline
+Current design is 'bf16_addsub_pipeline'.
+{bf16_addsub_pipeline}
+link
+
+  Linking design 'bf16_addsub_pipeline'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  bf16_addsub_pipeline        /home/cegrad/spete020/cs220_final_project/bf16_addsub_opt_synth/bf16_addsub_pipeline.db
+  saed32rvt_ss0p7v125c (library) /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p7v125c.db
+
+1
+check_design > "$REPORT_DIR/check_design.log"
+# clock and input/output constraints
+create_clock -name clk -period 2.0 -waveform {0 1} [get_ports clk]
+1
+set DATA_INPUTS [remove_from_collection [all_inputs] [get_ports clk]]
+{opa[15] opa[14] opa[13] opa[12] opa[11] opa[10] opa[9] opa[8] opa[7] opa[6] opa[5] opa[4] opa[3] opa[2] opa[1] opa[0] opb[15] opb[14] opb[13] opb[12] opb[11] opb[10] opb[9] opb[8] opb[7] opb[6] opb[5] opb[4] opb[3] opb[2] opb[1] opb[0] subtract rmode[1] rmode[0]}
+set_input_delay 0.1 -max -clock clk $DATA_INPUTS
+1
+set_output_delay 0.1 -max -clock clk [all_outputs]
+1
+set_clock_uncertainty 0.2 -setup [get_clocks clk]
+1
+set_clock_uncertainty 0.2 -hold [get_clocks clk]
+1
+# synthesize our AddSub implementation
+compile_ultra
+Loading db file '/usr/local/synopsys/syn/W-2024.09-SP5-4/libraries/syn/dw_foundation.sldb'
+Warning: DesignWare synthetic library dw_foundation.sldb is added to the synthetic_library in the current command. (UISN-40)
+Information: Performing leakage power optimization. (PWR-850)
+CPU Load: 23%, Ram Free: 47 GB, Swap Free: 3 GB, Work Disk Free: 3286 GB, Tmp Disk Free: 168 GB
+Alib files are up-to-date.
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | W-2024.09-DWBB_202409.5 |     *     |
+| Licensed DW Building Blocks        | W-2024.09-DWBB_202409.5 |     *     |
+============================================================================
+
+====================================================================================================
+| Flow Information                                                                                 |
+----------------------------------------------------------------------------------------------------
+| Flow         | Design Compiler WLM                                                               |
+| Command Line | compile_ultra                                                                     |
+====================================================================================================
+| Design Information                                      | Value                                  |
+====================================================================================================
+| Number of Scenarios                                     | 0                                      |
+| Leaf Cell Count                                         | 677                                    |
+| Number of User Hierarchies                              | 0                                      |
+| Sequential Cell Count                                   | 156                                    |
+| Macro Count                                             | 0                                      |
+| Pad Count                                               | 0                                      |
+| Number of Power Domains                                 | 0                                      |
+| Number of Path Groups                                   | 2                                      |
+| Number of VT Class                                      | 1                                      |
+| Number of Clocks                                        | 1                                      |
+| Number of Dont Touch Cells                              | 144                                    |
+| Number of Dont Touch Nets                               | 0                                      |
+| Number of Size Only Cells                               | 0                                      |
+| Design with Target Library Subset (with clock_path)     | false  (false )                        |
+| Design with UPF Data                                    | false                                  |
+====================================================================================================
+Information: Sequential output inversion is enabled.  SVF file must be used for formal verification. (OPT-1208)
+
+Information: There are 8 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+  Simplifying Design 'bf16_addsub_pipeline'
+
+Loaded alib file './alib-52/saed32rvt_ss0p7v125c.db.alib'
+Module: DW01_NAND2, Ports: 3, Input: 2, Output: 1, Inout: 0
+Module: DW01_NAND2, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Building model 'DW01_NAND2'
+Information: Ungrouping 0 of 1 hierarchies before Pass 1 (OPT-775)
+CPU Load: 23%, Ram Free: 47 GB, Swap Free: 3 GB, Work Disk Free: 3286 GB, Tmp Disk Free: 168 GB
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'bf16_addsub_pipeline'
+Information: Added key list 'DesignWare' to design 'bf16_addsub_pipeline'. (DDB-72)
+Information: The register 'exp_s1_reg[8]' is a constant and will be removed. (OPT-1206)
+Information: The register 'exp_s2_reg[8]' is a constant and will be removed. (OPT-1206)
+Information: The register 'special_result_s1_reg[0]' is a constant and will be removed. (OPT-1206)
+Information: The register 'special_result_s1_reg[1]' is a constant and will be removed. (OPT-1206)
+Information: The register 'special_result_s1_reg[2]' is a constant and will be removed. (OPT-1206)
+Information: The register 'special_result_s1_reg[3]' is a constant and will be removed. (OPT-1206)
+Information: The register 'special_result_s1_reg[4]' is a constant and will be removed. (OPT-1206)
+Information: The register 'special_result_s1_reg[5]' is a constant and will be removed. (OPT-1206)
+Information: The register 'special_result_s2_reg[0]' is a constant and will be removed. (OPT-1206)
+Information: The register 'special_result_s2_reg[1]' is a constant and will be removed. (OPT-1206)
+Information: The register 'special_result_s2_reg[2]' is a constant and will be removed. (OPT-1206)
+Information: The register 'special_result_s2_reg[3]' is a constant and will be removed. (OPT-1206)
+Information: The register 'special_result_s2_reg[4]' is a constant and will be removed. (OPT-1206)
+Information: The register 'special_result_s2_reg[5]' is a constant and will be removed. (OPT-1206)
+Information: In design 'bf16_addsub_pipeline', the register 'bypass_result_s3_reg[5]' is removed because it is merged to 'bypass_result_s3_reg[0]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'bypass_result_s3_reg[4]' is removed because it is merged to 'bypass_result_s3_reg[0]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'bypass_result_s3_reg[3]' is removed because it is merged to 'bypass_result_s3_reg[0]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'bypass_result_s3_reg[2]' is removed because it is merged to 'bypass_result_s3_reg[0]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'bypass_result_s3_reg[1]' is removed because it is merged to 'bypass_result_s3_reg[0]'. (OPT-1215)
+ Implement Synthetic for 'bf16_addsub_pipeline'.
+Information: The register 'bypass_result_s3_reg[0]' is a constant and will be removed. (OPT-1206)
+CPU Load: 23%, Ram Free: 47 GB, Swap Free: 3 GB, Work Disk Free: 3286 GB, Tmp Disk Free: 168 GB
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+Information: The library cell 'PMT3_RVT' in the library 'saed32rvt_ss0p7v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT2_RVT' in the library 'saed32rvt_ss0p7v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT1_RVT' in the library 'saed32rvt_ss0p7v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT3_RVT' in the library 'saed32rvt_ss0p7v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT2_RVT' in the library 'saed32rvt_ss0p7v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT1_RVT' in the library 'saed32rvt_ss0p7v125c' is not characterized for internal power. (PWR-536)
+Information: The target library(s) contains cell(s), other than black boxes, that are not characterized for internal power. (PWR-24)
+Information: In design 'bf16_addsub_pipeline', the register 'special_result_s1_reg[7]' is removed because it is merged to 'special_result_s1_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'special_result_s1_reg[8]' is removed because it is merged to 'special_result_s1_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'special_result_s1_reg[9]' is removed because it is merged to 'special_result_s1_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'special_result_s1_reg[11]' is removed because it is merged to 'special_result_s1_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'special_result_s1_reg[12]' is removed because it is merged to 'special_result_s1_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'special_result_s1_reg[13]' is removed because it is merged to 'special_result_s1_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'special_result_s1_reg[14]' is removed because it is merged to 'special_result_s1_reg[10]'. (OPT-1215)
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Mapping Optimizations  (Ultra High effort)
+  -------------------------------
+Information: In design 'bf16_addsub_pipeline', the register 'special_result_s2_reg[9]' is removed because it is merged to 'special_result_s2_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'special_result_s2_reg[8]' is removed because it is merged to 'special_result_s2_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'special_result_s2_reg[7]' is removed because it is merged to 'special_result_s2_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'special_result_s2_reg[11]' is removed because it is merged to 'special_result_s2_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'special_result_s2_reg[12]' is removed because it is merged to 'special_result_s2_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'special_result_s2_reg[13]' is removed because it is merged to 'special_result_s2_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'special_result_s2_reg[14]' is removed because it is merged to 'special_result_s2_reg[10]'. (OPT-1215)
+  Mapping Optimization (Phase 1)
+Information: In design 'bf16_addsub_pipeline', the register 'bypass_result_s3_reg[14]' is removed because it is merged to 'bypass_result_s3_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'bypass_result_s3_reg[13]' is removed because it is merged to 'bypass_result_s3_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'bypass_result_s3_reg[12]' is removed because it is merged to 'bypass_result_s3_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'bypass_result_s3_reg[11]' is removed because it is merged to 'bypass_result_s3_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'bypass_result_s3_reg[9]' is removed because it is merged to 'bypass_result_s3_reg[10]'. (OPT-1215)
+Information: In design 'bf16_addsub_pipeline', the register 'bypass_result_s3_reg[8]' is removed because it is merged to 'bypass_result_s3_reg[10]'. (OPT-1215)
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:06    3482.5      2.03      98.4       0.0                           54822180.0000
+    0:00:06    3300.6      2.03      93.4       0.0                           52405416.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Constant Register Removal
+  -----------------------------------
+Information: In design 'bf16_addsub_pipeline', the register 'bypass_result_s3_reg[7]' is removed because it is merged to 'bypass_result_s3_reg[10]'. (OPT-1215)
+    0:00:06    3294.0      2.03      93.4       0.0                           52270876.0000
+    0:00:06    3294.0      2.03      93.4       0.0                           52270876.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Global Optimizations
+  ------------------------------
+  Numerical Synthesis (Phase 1)
+  Numerical Synthesis (Phase 2)
+  Global Optimization (Phase 1)
+  Global Optimization (Phase 2)
+  Global Optimization (Phase 3)
+  Global Optimization (Phase 4)
+  Global Optimization (Phase 5)
+  Global Optimization (Phase 6)
+  Global Optimization (Phase 7)
+  Global Optimization (Phase 8)
+  Global Optimization (Phase 9)
+  Global Optimization (Phase 10)
+  Global Optimization (Phase 11)
+  Global Optimization (Phase 12)
+  Global Optimization (Phase 13)
+  Global Optimization (Phase 14)
+  Global Optimization (Phase 15)
+  Global Optimization (Phase 16)
+  Global Optimization (Phase 17)
+  Global Optimization (Phase 18)
+  Global Optimization (Phase 19)
+  Global Optimization (Phase 20)
+  Global Optimization (Phase 21)
+  Global Optimization (Phase 22)
+  Global Optimization (Phase 23)
+  Global Optimization (Phase 24)
+  Global Optimization (Phase 25)
+  Global Optimization (Phase 26)
+  Global Optimization (Phase 27)
+  Global Optimization (Phase 28)
+  Global Optimization (Phase 29)
+  Global Optimization (Phase 30)
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Isolate Ports
+  -----------------------
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Delay Optimization
+  ----------------------------
+    0:00:07    3096.7      2.29      95.5       0.0                           48699580.0000
+    0:00:07    3176.3      1.56      82.9       0.0                           52799260.0000
+    0:00:07    3176.3      1.56      82.9       0.0                           52799260.0000
+    0:00:08    3169.2      1.56      82.9       0.0                           52670016.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+    0:00:08    3111.2      1.56      82.5       0.0                           51821572.0000
+    0:00:08    3082.5      1.59      83.3       0.0                           51469128.0000
+
+  Beginning WLM Backend Optimization
+  --------------------------------------
+    0:00:08    3014.4      1.59      79.6       0.0                           49842692.0000
+    0:00:08    3007.0      1.58      79.1       0.0                           49396400.0000
+    0:00:08    3007.0      1.58      79.1       0.0                           49396400.0000
+    0:00:08    3007.0      1.58      79.1       0.0                           49396400.0000
+    0:00:08    3007.0      1.58      79.1       0.0                           49396400.0000
+    0:00:08    3007.3      1.58      77.2       0.0                           49607260.0000
+    0:00:08    3007.3      1.58      77.2       0.0                           49607260.0000
+    0:00:11    3034.0      1.44      75.4       0.0                           50024536.0000
+    0:00:11    3034.0      1.44      75.4       0.0                           50024536.0000
+    0:00:11    3034.0      1.44      75.4       0.0                           50024536.0000
+    0:00:11    3034.0      1.44      75.4       0.0                           50024536.0000
+    0:00:11    3034.0      1.44      75.4       0.0                           50024536.0000
+    0:00:11    3034.0      1.44      75.4       0.0                           50024536.0000
+    0:00:12    3070.3      1.40      72.5       0.0                           52444528.0000
+    0:00:12    3070.3      1.40      72.5       0.0                           52444528.0000
+    0:00:13    3073.1      1.41      72.7       0.0                           52442308.0000
+    0:00:13    3073.1      1.41      72.7       0.0                           52442308.0000
+    0:00:13    3085.3      1.38      72.2       0.0                           52939624.0000
+    0:00:13    3085.3      1.38      72.2       0.0                           52939624.0000
+    0:00:14    3086.6      1.38      72.1       0.0                           52941640.0000
+    0:00:14    3086.6      1.38      72.1       0.0                           52941640.0000
+    0:00:14    3084.5      1.38      72.1       0.0                           52894244.0000
+    0:00:14    3084.5      1.38      72.1       0.0                           52894244.0000
+    0:00:14    3084.5      1.38      72.1       0.0                           52894244.0000
+    0:00:15    3087.3      1.32      71.2       0.0                           52589228.0000
+    0:00:16    3098.5      1.29      70.7       0.0                           52717776.0000
+    0:00:16    3097.0      1.27      70.4       0.0                           54873372.0000
+    0:00:17    3100.3      1.27      67.4       0.0                           54921628.0000
+    0:00:17    3100.3      1.27      67.4       0.0                           54921628.0000
+    0:00:17    3093.7      1.27      67.3       0.0                           54281180.0000
+    0:00:17    3093.7      1.27      67.3       0.0                           54281180.0000
+    0:00:18    3093.7      1.27      67.3       0.0                           54281180.0000
+    0:00:18    3093.7      1.27      67.3       0.0                           54281180.0000
+    0:00:18    3093.7      1.27      67.3       0.0                           54281180.0000
+    0:00:18    3093.7      1.27      67.3       0.0                           54281180.0000
+    0:00:19    3093.7      1.27      67.3       0.0                           54281180.0000
+    0:00:19    3093.7      1.27      67.3       0.0                           54281180.0000
+    0:00:19    3093.4      1.27      67.1       0.0                           54252940.0000
+    0:00:19    3093.4      1.27      67.1       0.0                           54252940.0000
+    0:00:20    3096.7      1.26      67.0       0.0                           54259468.0000
+    0:00:20    3096.7      1.26      67.0       0.0                           54259468.0000
+    0:00:21    3097.0      1.26      67.0       0.0                           54278732.0000
+    0:00:21    3097.0      1.26      67.0       0.0                           54278732.0000
+    0:00:21    3097.0      1.26      67.0       0.0                           54278732.0000
+    0:00:21    3097.0      1.26      67.0       0.0                           54278732.0000
+    0:00:21    3097.0      1.26      67.0       0.0                           54278732.0000
+    0:00:21    3097.0      1.26      67.0       0.0                           54278732.0000
+    0:00:22    3097.0      1.26      67.0       0.0                           54278732.0000
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:22    3097.0      1.26      67.0       0.0                           54278732.0000
+    0:00:22    2955.7      1.28      68.3       0.0                           45920772.0000
+    0:00:22    2949.6      1.26      68.0       0.0                           45932456.0000
+    0:00:22    2949.6      1.26      68.0       0.0                           45932456.0000
+    0:00:22    2960.5      1.26      67.6       0.0                           47035252.0000
+    0:00:22    2950.1      1.26      67.6       0.0                           46858852.0000
+    0:00:23    2950.6      1.26      67.6       0.0                           49206596.0000
+    0:00:23    2950.6      1.26      67.6       0.0                           49206596.0000
+    0:00:23    2952.4      1.26      66.0       0.0                           49357748.0000
+    0:00:23    2952.4      1.26      66.0       0.0                           49357748.0000
+    0:00:23    2952.4      1.26      66.0       0.0                           49357748.0000
+    0:00:23    2948.1      1.26      65.7       0.0                           48870868.0000
+CPU Load: 24%, Ram Free: 47 GB, Swap Free: 3 GB, Work Disk Free: 3286 GB, Tmp Disk Free: 168 GB
+Loading db file '/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p7v125c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+CPU Load: 24%, Ram Free: 48 GB, Swap Free: 3 GB, Work Disk Free: 3286 GB, Tmp Disk Free: 168 GB
+Information: Total number of MV cells in the design.
+----------------------------------------------------------------------------------------------------
+ MV Cells                                           Total Number                                   
+----------------------------------------------------------------------------------------------------
+ Level Shifter:                                     0                                             
+ Enable Level Shifter:                              0                                             
+ Isolation Cell:                                    0                                             
+ Retention Cell:                                    0                                             
+ Retention Clamp Cell:                              0                                             
+ Switch Cell:                                       0                                             
+ Always-On Cell:                                    0                                             
+ Repeater Cell:                                     0                                             
+
+----------------------------------------------------------------------------------------------------
+Unmapped MV Cells 
+----------------------------------------------------------------------------------------------------
+0 Isolation Cells are unmapped 
+0 Retention Clamp Cells are unmapped 
+----------------------------------------------------------------------------------------------------
+1
+# generate our synthesis reports
+report_qor > "$REPORT_DIR/qor_report.log"
+report_area -hierarchy > "$REPORT_DIR/area_report.log"
+report_timing -max_paths 20 > "$REPORT_DIR/timing_report.log"
+report_power -hierarchy > "$REPORT_DIR/power_report.log"
+report_reference -hierarchy > "$REPORT_DIR/reference_report.log"
+# save our synthesized netlist and constraints
+write -format verilog -hierarchy -output "$REPORT_DIR/mapped.v"
+Writing verilog file '/home/cegrad/spete020/cs220_final_project/bf16_addsub_opt_synth/synthesis/addsub_v1_reports/mapped.v'.
+1
+write_sdc "$REPORT_DIR/constraints.sdc"
+1
+puts "BF16 ADDSUB V1 SYNTHESIS COMPLETE"
+BF16 ADDSUB V1 SYNTHESIS COMPLETE
+puts "Reports: $REPORT_DIR"
+Reports: /home/cegrad/spete020/cs220_final_project/bf16_addsub_opt_synth/synthesis/addsub_v1_reports
+exit
+
+Memory usage for this session 238 Mbytes.
+Memory usage for this session including child processes 238 Mbytes.
+CPU usage for this session 27 seconds ( 0.01 hours ).
+Elapsed time for this session 30 seconds ( 0.01 hours ).
+
+Thank you...

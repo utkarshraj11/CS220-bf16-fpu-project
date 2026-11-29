@@ -1,0 +1,43 @@
+ 
+****************************************
+Report : area
+Design : bf16_addsub_pipeline
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 15:02:01 2026
+****************************************
+
+Library(s) Used:
+
+    saed32rvt_ss0p7v125c (File: /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p7v125c.db)
+
+Number of ports:                           56
+Number of nets:                          1298
+Number of cells:                         1213
+Number of combinational cells:           1102
+Number of sequential cells:               107
+Number of macros/black boxes:               0
+Number of buf/inv:                        267
+Number of references:                      45
+
+Combinational area:               2445.373585
+Buf/Inv area:                      358.597186
+Noncombinational area:             709.570071
+Macro/Black Box area:                0.000000
+Net Interconnect area:             529.590025
+
+Total cell area:                  3154.943655
+Total area:                       3684.533681
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------
+bf16_addsub_pipeline              3154.9437    100.0  2445.3736   709.5701  0.0000  bf16_addsub_pipeline
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------
+Total                                                 2445.3736   709.5701  0.0000
+
+1
