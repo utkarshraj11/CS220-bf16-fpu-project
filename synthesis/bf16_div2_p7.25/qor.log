@@ -1,0 +1,84 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : qor
+Design : fpu_bf16_wrapper
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 02:10:41 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:              39.00
+  Critical Path Length:          7.10
+  Critical Path Slack:          -0.22
+  Critical Path Clk Period:      7.25
+  Total Negative Slack:         -3.88
+  No. of Violating Paths:       24.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          0
+  Hierarchical Port Count:          0
+  Leaf Cell Count:               6022
+  Buf/Inv Cell Count:             882
+  Buf Cell Count:                  68
+  Inv Cell Count:                 814
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:      5716
+  Sequential Cell Count:          306
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    14280.351392
+  Noncombinational Area:  2028.577473
+  Buf/Inv Area:           1234.631562
+  Total Buffer Area:           149.18
+  Total Inverter Area:        1085.45
+  Macro/Black Box Area:      0.000000
+  Net Area:               4712.713025
+  -----------------------------------
+  Cell Area:             16308.928866
+  Design Area:           21021.641891
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:          6571
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: bender.engr.ucr.edu
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    2.89
+  Logic Optimization:                178.68
+  Mapping Optimization:              113.19
+  -----------------------------------------
+  Overall Compile Time:              313.91
+  Overall Compile Wall Clock Time:   317.60
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.22  TNS: 3.88  Number of Violating Paths: 24
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1

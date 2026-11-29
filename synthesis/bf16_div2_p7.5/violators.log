@@ -1,0 +1,71 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : fpu_bf16_wrapper
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 02:10:20 2026
+****************************************
+
+
+   max_delay/setup ('clk' group)
+
+                             Required        Actual
+   Endpoint                 Path Delay     Path Delay        Slack
+   -----------------------------------------------------------------
+   u_native_mul/stage2_reg[14]/D
+                                7.14           7.17 f        -0.04  (VIOLATED)
+   u_native_mul/stage2_reg[13]/D
+                                7.14           7.17 f        -0.04  (VIOLATED)
+   u_native_mul/stage2_reg[9]/D
+                                7.14           7.17 f        -0.04  (VIOLATED)
+   u_native_mul/stage2_reg[10]/D
+                                7.14           7.17 f        -0.04  (VIOLATED)
+   u_native_mul/stage2_reg[11]/D
+                                7.14           7.17 f        -0.04  (VIOLATED)
+   u_native_mul/stage2_reg[12]/D
+                                7.14           7.17 f        -0.04  (VIOLATED)
+   u_native_mul/stage2_reg[8]/D
+                                7.14           7.17 f        -0.04  (VIOLATED)
+   u_native_mul/stage2_reg[18]/D
+                                7.14           7.17 f        -0.03  (VIOLATED)
+   u_native_mul/stage2_reg[0]/D
+                                7.13           7.16 f        -0.03  (VIOLATED)
+   u_native_mul/stage2_reg[5]/D
+                                7.13           7.16 f        -0.03  (VIOLATED)
+   u_native_mul/stage2_reg[4]/D
+                                7.13           7.16 f        -0.03  (VIOLATED)
+   u_native_mul/stage2_reg[1]/D
+                                7.13           7.16 f        -0.03  (VIOLATED)
+   u_native_mul/stage2_reg[3]/D
+                                7.13           7.16 f        -0.03  (VIOLATED)
+   u_native_mul/stage2_reg[2]/D
+                                7.13           7.16 f        -0.03  (VIOLATED)
+   u_native_div/r1_b_reg[7]/D
+                                7.12           7.15 f        -0.03  (VIOLATED)
+   u_native_mul/stage2_reg[6]/D
+                                7.13           7.14 f        -0.01  (VIOLATED)
+
+
+   max_transition
+
+                             Required        Actual
+   Net                      Transition     Transition        Slack
+   -----------------------------------------------------------------
+   n7045                        0.21           0.23          -0.02  (VIOLATED)
+       PIN :   u_native_div/r1_b_reg[5]/Q
+                                0.21           0.23          -0.02  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      1                  -0.02  
+
+   max_leakage_power
+
+                             Required        Actual
+   Design                   Leakage Power  Leakage Power     Slack
+   -----------------------------------------------------------------
+   fpu_bf16_wrapper             0.00       317457184.00   -317457184.00
+                                                                    (VIOLATED)
+
+
+1

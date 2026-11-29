@@ -1,0 +1,3 @@
+u_native_div     slack   -0.027  arrival    7.150  endpoint u_native_div/r1_b_reg[7]/D
+u_native_mul     slack   -0.035  arrival    7.173  endpoint u_native_mul/stage2_reg[14]/D
+u_native_addsub  slack    0.647  arrival    6.391  endpoint u_native_addsub/stage3_packet_reg[9]/D

@@ -1,0 +1,32 @@
+****************************************
+Report : Averaged Power
+Design : fpu_bf16_wrapper
+Version: V-2023.12-SP5-4
+Date   : Sun Nov 29 02:30:55 2026
+****************************************
+
+
+
+  Attributes
+  ----------
+      i  -  Including register clock pin internal power
+      u  -  User defined power group
+
+                        Internal  Switching  Leakage    Total
+Power Group             Power     Power      Power      Power   (     %)  Attrs
+--------------------------------------------------------------------------------
+clock_network           1.256e-04    0.0000    0.0000 1.256e-04 (18.71%)  i
+register                9.926e-06 4.556e-06 4.920e-05 6.368e-05 ( 9.48%)  
+combinational           2.300e-04 9.567e-05 1.566e-04 4.823e-04 (71.81%)  
+sequential                 0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+memory                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+io_pad                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+black_box                  0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+
+  Net Switching Power  = 1.002e-04   (14.92%)
+  Cell Internal Power  = 3.656e-04   (54.44%)
+  Cell Leakage Power   = 2.058e-04   (30.64%)
+                         ---------
+Total Power            = 6.716e-04  (100.00%)
+
+1

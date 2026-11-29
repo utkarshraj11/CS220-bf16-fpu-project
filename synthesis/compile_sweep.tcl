@@ -12,10 +12,16 @@
 set REPO   [file normalize [file join [file dirname [info script]] ..]]
 set DESIGN [expr {[info exists env(DESIGN)] ? $env(DESIGN) : "fp32"}]
 set PERIOD [expr {[info exists env(PERIOD)] ? $env(PERIOD) : 40}]
-set OUT    "$REPO/synthesis/${DESIGN}_p${PERIOD}"
+# Optional: TAG names the run (e.g. TAG=_divpipe -> synthesis/bf16_divpipe_p8),
+# DEFINES passes Verilog macros (e.g. DEFINES=BF16_DIV_SINGLE_STAGE),
+# CORNER picks the SAED32 RVT corner (default ss0p7v125c, as in all earlier runs).
+set TAG     [expr {[info exists env(TAG)]     ? $env(TAG)     : ""}]
+set DEFINES [expr {[info exists env(DEFINES)] ? $env(DEFINES) : ""}]
+set CORNER  [expr {[info exists env(CORNER)]  ? $env(CORNER)  : "ss0p7v125c"}]
+set OUT    "$REPO/synthesis/${DESIGN}${TAG}_p${PERIOD}"
 file mkdir $OUT
 
-set LIB "/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p7v125c.db"
+set LIB "/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_${CORNER}.db"
 set_app_var target_library [list $LIB]
 set_app_var link_library   [list "*" $LIB]
 
@@ -31,7 +37,11 @@ if {$DESIGN eq "fp32"} {
 }
 foreach f $RTL_FILES { if {![file exists $f]} { error "missing RTL: $f" } }
 
-analyze -format verilog $RTL_FILES
+if {$DEFINES ne ""} {
+    analyze -format verilog -define $DEFINES $RTL_FILES
+} else {
+    analyze -format verilog $RTL_FILES
+}
 elaborate $TOP
 current_design $TOP
 link
@@ -54,6 +64,21 @@ report_timing -max_paths 20             > "$OUT/timing_setup.log"
 report_timing -delay_type min -max_paths 5 > "$OUT/timing_hold.log"
 report_constraint -all_violators        > "$OUT/violators.log"
 report_power -hierarchy                 > "$OUT/power_dc.log"
+# Worst setup path into each BF16 unit's registers, so we can see which unit
+# limits fmax next (the default report only shows the single worst path).
+if {$DESIGN eq "bf16"} {
+    set fh [open "$OUT/timing_per_unit.log" w]
+    foreach u {u_native_div u_native_mul u_native_addsub} {
+        set pins [filter_collection [all_registers -data_pins] "full_name=~${u}/*"]
+        if {[sizeof_collection $pins] > 0} {
+            set p [get_timing_paths -to $pins -max_paths 1]
+            puts $fh [format "%-16s slack %8.3f  arrival %8.3f  endpoint %s" $u \
+                [get_attribute $p slack] [get_attribute $p arrival] \
+                [get_object_name [get_attribute $p endpoint]]]
+        }
+    }
+    close $fh
+}
 report_reference -hierarchy             > "$OUT/reference.log"
 
 change_names -rules verilog -hierarchy

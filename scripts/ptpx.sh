@@ -4,4 +4,4 @@
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
 [ -f "$SIM_DIR/netlist.vcd" ] || { echo "missing $SIM_DIR/netlist.vcd - run scripts/netlist_sim.sh first"; exit 1; }
-DESIGN=$DESIGN PERIOD=$PERIOD pt_shell -f power/ptpx.tcl | tee "$SYN_DIR/ptpx_run.log" | tail -5
+DESIGN=$DESIGN PERIOD=$PERIOD TAG="$TAG" pt_shell -f power/ptpx.tcl | tee "$SYN_DIR/ptpx_run.log" | tail -5
