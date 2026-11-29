@@ -18,3 +18,8 @@ filenames.log
 synthesis/logs/
 synthesis/*_p*/*_netlist.v
 *.sdf
+
+# Design Compiler analyze/elaborate scratch files
+*.mr
+*.pvl
+*.syn

@@ -1,0 +1,32 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : fpu_bf16_wrapper
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 02:29:05 2026
+****************************************
+
+
+   max_transition
+
+                             Required        Actual
+   Net                      Transition     Transition        Slack
+   -----------------------------------------------------------------
+   n7039                        0.21           0.23          -0.02  (VIOLATED)
+       PIN :   u_native_div/r1_b_reg[5]/Q
+                                0.21           0.23          -0.02  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      1                  -0.02  
+
+   max_leakage_power
+
+                             Required        Actual
+   Design                   Leakage Power  Leakage Power     Slack
+   -----------------------------------------------------------------
+   fpu_bf16_wrapper             0.00       307378432.00   -307378432.00
+                                                                    (VIOLATED)
+
+
+1

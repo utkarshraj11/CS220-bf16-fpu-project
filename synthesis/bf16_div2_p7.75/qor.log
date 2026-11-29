@@ -1,0 +1,85 @@
+Information: Changed wire load model for 'fpu_bf16_wrapper' from '16000' to '35000'. (OPT-170)
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : qor
+Design : fpu_bf16_wrapper
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 02:29:05 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:              35.00
+  Critical Path Length:          7.35
+  Critical Path Slack:           0.02
+  Critical Path Clk Period:      7.75
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          0
+  Hierarchical Port Count:          0
+  Leaf Cell Count:               5991
+  Buf/Inv Cell Count:             864
+  Buf Cell Count:                  21
+  Inv Cell Count:                 843
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:      5689
+  Sequential Cell Count:          302
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    14004.859286
+  Noncombinational Area:  1999.605057
+  Buf/Inv Area:           1138.056838
+  Total Buffer Area:            45.24
+  Total Inverter Area:        1092.82
+  Macro/Black Box Area:      0.000000
+  Net Area:               4563.774290
+  -----------------------------------
+  Cell Area:             16004.464343
+  Design Area:           20568.238633
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:          6525
+  Nets With Violations:             1
+  Max Trans Violations:             1
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: bender.engr.ucr.edu
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    2.74
+  Logic Optimization:                176.95
+  Mapping Optimization:               79.44
+  -----------------------------------------
+  Overall Compile Time:              278.48
+  Overall Compile Wall Clock Time:   282.12
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1
