@@ -1,0 +1,22 @@
+ 
+****************************************
+check_design summary:
+Version:     W-2024.09-SP5-4
+Date:        Sun Nov 29 15:00:03 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Cells                                                               8
+    Cells do not drive (LINT-1)                                     8
+--------------------------------------------------------------------------------
+
+Warning: In design 'bf16_addsub_pipeline', cell 'C998' does not drive any nets. (LINT-1)
+Warning: In design 'bf16_addsub_pipeline', cell 'C1035' does not drive any nets. (LINT-1)
+Warning: In design 'bf16_addsub_pipeline', cell 'B_51' does not drive any nets. (LINT-1)
+Warning: In design 'bf16_addsub_pipeline', cell 'C1107' does not drive any nets. (LINT-1)
+Warning: In design 'bf16_addsub_pipeline', cell 'C1111' does not drive any nets. (LINT-1)
+Warning: In design 'bf16_addsub_pipeline', cell 'C1120' does not drive any nets. (LINT-1)
+Warning: In design 'bf16_addsub_pipeline', cell 'C1183' does not drive any nets. (LINT-1)
+Warning: In design 'bf16_addsub_pipeline', cell 'C1197' does not drive any nets. (LINT-1)
+1

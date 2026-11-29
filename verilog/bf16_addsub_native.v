@@ -218,9 +218,9 @@ module bf16_addsub_comb (
     end
 endmodule
 
-// Four-edge pipeline with work balanced across the first three edges.
+// Four-edge pipeline with normalization and rounding in separate stages.
 // Edge 1 aligns and classifies operands; edge 2 adds/subtracts; edge 3
-// normalizes, rounds, and generates flags; edge 4 presents the output.
+// normalizes; edge 4 rounds, generates flags, and presents the output.
 // This preserves the externally visible latency of the original pipeline.
 module bf16_addsub_pipeline (
     input wire clk,
@@ -382,12 +382,42 @@ module bf16_addsub_pipeline (
     reg special_s2, special_invalid_s2;
     reg [15:0] special_result_s2;
 
-    // Third combinational stage: normalize, round, and set IEEE flags.
+    // Third combinational stage: normalize the significand and exponent.
+    reg [10:0] magnitude_c;
+    reg [8:0] exp_norm_c, headroom_c;
+    reg [3:0] zeros_c, shift_c;
+    always @* begin
+        if (sum_s2[11]) begin
+            magnitude_c = sum_s2[11:1];
+            magnitude_c[0] = magnitude_c[0] | sum_s2[0];
+            exp_norm_c = exp_s2 + 9'd1;
+        end else begin
+            magnitude_c = sum_s2[10:0];
+            exp_norm_c = exp_s2;
+        end
+
+        zeros_c = leading_zeroes11(magnitude_c);
+        headroom_c = exp_norm_c - 9'd1;
+        if (headroom_c < {5'b0, zeros_c})
+            shift_c = headroom_c[3:0];
+        else
+            shift_c = zeros_c;
+        magnitude_c = magnitude_c << shift_c;
+        exp_norm_c = exp_norm_c - {5'b0, shift_c};
+    end
+
+    // Stage 3 registers: preserve normalized data and transaction metadata.
+    reg [10:0] magnitude_s3;
+    reg [8:0] exp_s3;
+    reg sign_s3;
+    reg [1:0] mode_s3;
+    reg bypass_s3, bypass_invalid_s3;
+    reg [15:0] bypass_result_s3;
+
+    // Fourth combinational stage: round, pack the result, and set flags.
     reg [15:0] final_result_c;
     reg invalid_c, inexact_c, overflow_c, underflow_c;
-    reg [10:0] magnitude_c;
-    reg [8:0] exp_work_c, headroom_c;
-    reg [3:0] zeros_c, shift_c;
+    reg [8:0] exp_work_c;
     reg [7:0] retained_c;
     reg [8:0] rounded_c;
     reg guard_c, round_c, sticky_c, round_up_c, above_max_c;
@@ -397,11 +427,7 @@ module bf16_addsub_pipeline (
         inexact_c = 0;
         overflow_c = 0;
         underflow_c = 0;
-        magnitude_c = 0;
-        exp_work_c = exp_s2;
-        headroom_c = 0;
-        zeros_c = 0;
-        shift_c = 0;
+        exp_work_c = exp_s3;
         retained_c = 0;
         rounded_c = 0;
         guard_c = 0;
@@ -410,40 +436,21 @@ module bf16_addsub_pipeline (
         round_up_c = 0;
         above_max_c = 0;
 
-        if (special_s2) begin
-            final_result_c = special_result_s2;
-            invalid_c = special_invalid_s2;
-        end else if (sum_s2 == 0) begin
-            final_result_c = {sign_s2, 15'b0};
+        if (bypass_s3) begin
+            final_result_c = bypass_result_s3;
+            invalid_c = bypass_invalid_s3;
         end else begin
-            if (sum_s2[11]) begin
-                magnitude_c = sum_s2[11:1];
-                magnitude_c[0] = magnitude_c[0] | sum_s2[0];
-                exp_work_c = exp_s2 + 9'd1;
-            end else begin
-                magnitude_c = sum_s2[10:0];
-            end
-
-            zeros_c = leading_zeroes11(magnitude_c);
-            headroom_c = exp_work_c - 9'd1;
-            if (headroom_c < {5'b0, zeros_c})
-                shift_c = headroom_c[3:0];
-            else
-                shift_c = zeros_c;
-            magnitude_c = magnitude_c << shift_c;
-            exp_work_c = exp_work_c - {5'b0, shift_c};
-
-            retained_c = magnitude_c[10:3];
-            guard_c = magnitude_c[2];
-            round_c = magnitude_c[1];
-            sticky_c = magnitude_c[0];
+            retained_c = magnitude_s3[10:3];
+            guard_c = magnitude_s3[2];
+            round_c = magnitude_s3[1];
+            sticky_c = magnitude_s3[0];
             inexact_c = guard_c || round_c || sticky_c;
-            case (mode_s2)
+            case (mode_s3)
                 2'd0: round_up_c = guard_c &&
                      (round_c || sticky_c || retained_c[0]);
                 2'd1: round_up_c = 0;
-                2'd2: round_up_c = !sign_s2 && inexact_c;
-                2'd3: round_up_c = sign_s2 && inexact_c;
+                2'd2: round_up_c = !sign_s3 && inexact_c;
+                2'd3: round_up_c = sign_s3 && inexact_c;
             endcase
             rounded_c = {1'b0, retained_c} + {8'b0, round_up_c};
 
@@ -453,18 +460,18 @@ module bf16_addsub_pipeline (
             if (above_max_c) begin
                 overflow_c = 1;
                 inexact_c = 1;
-                if ((mode_s2 == 2'd0 &&
+                if ((mode_s3 == 2'd0 &&
                      (exp_work_c > 9'd254 || round_up_c)) ||
-                    (mode_s2 == 2'd2 && !sign_s2) ||
-                    (mode_s2 == 2'd3 && sign_s2))
-                    final_result_c = {sign_s2, 8'hff, 7'b0};
+                    (mode_s3 == 2'd2 && !sign_s3) ||
+                    (mode_s3 == 2'd3 && sign_s3))
+                    final_result_c = {sign_s3, 8'hff, 7'b0};
                 else
-                    final_result_c = {sign_s2, 8'hfe, 7'h7f};
-            end else if (exp_work_c == 9'd1 && !magnitude_c[10]) begin
+                    final_result_c = {sign_s3, 8'hfe, 7'h7f};
+            end else if (exp_work_c == 9'd1 && !magnitude_s3[10]) begin
                 if (rounded_c[7])
-                    final_result_c = {sign_s2, 8'h01, 7'b0};
+                    final_result_c = {sign_s3, 8'h01, 7'b0};
                 else
-                    final_result_c = {sign_s2, 8'h00, rounded_c[6:0]};
+                    final_result_c = {sign_s3, 8'h00, rounded_c[6:0]};
                 underflow_c = inexact_c && (final_result_c[14:7] == 0);
             end else begin
                 if (rounded_c[8]) begin
@@ -474,20 +481,19 @@ module bf16_addsub_pipeline (
                 if (exp_work_c >= 9'd255) begin
                     overflow_c = 1;
                     inexact_c = 1;
-                    if (mode_s2 == 2'd0 ||
-                        (mode_s2 == 2'd2 && !sign_s2) ||
-                        (mode_s2 == 2'd3 && sign_s2))
-                        final_result_c = {sign_s2, 8'hff, 7'b0};
+                    if (mode_s3 == 2'd0 ||
+                        (mode_s3 == 2'd2 && !sign_s3) ||
+                        (mode_s3 == 2'd3 && sign_s3))
+                        final_result_c = {sign_s3, 8'hff, 7'b0};
                     else
-                        final_result_c = {sign_s2, 8'hfe, 7'h7f};
+                        final_result_c = {sign_s3, 8'hfe, 7'h7f};
                 end else begin
-                    final_result_c = {sign_s2, exp_work_c[7:0], rounded_c[6:0]};
+                    final_result_c = {sign_s3, exp_work_c[7:0], rounded_c[6:0]};
                 end
             end
         end
     end
 
-    reg [19:0] stage3_packet;
     always @(posedge clk) begin
         // Edge 1: alignment and special-case classification.
         aligned_a_s1 <= aligned_a_c;
@@ -509,11 +515,17 @@ module bf16_addsub_pipeline (
         special_invalid_s2 <= special_invalid_s1;
         special_result_s2 <= special_result_s1;
 
-        // Edge 3: normalization and rounding.
-        stage3_packet <= {invalid_c, inexact_c, overflow_c,
-                          underflow_c, final_result_c};
+        // Edge 3: normalization and bypass metadata.
+        magnitude_s3 <= magnitude_c;
+        exp_s3 <= exp_norm_c;
+        sign_s3 <= sign_s2;
+        mode_s3 <= mode_s2;
+        bypass_s3 <= special_s2 || (sum_s2 == 0);
+        bypass_invalid_s3 <= special_s2 && special_invalid_s2;
+        bypass_result_s3 <= special_s2 ? special_result_s2 : {sign_s2, 15'b0};
 
-        // Edge 4: externally visible result.
-        {invalid, inexact, overflow, underflow, result} <= stage3_packet;
+        // Edge 4: rounding, flags, and externally visible result.
+        {invalid, inexact, overflow, underflow, result} <=
+            {invalid_c, inexact_c, overflow_c, underflow_c, final_result_c};
     end
 endmodule
