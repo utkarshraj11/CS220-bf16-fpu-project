@@ -1,0 +1,43 @@
+ 
+****************************************
+Report : area
+Design : fpu_bf16_wrapper
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 04:05:30 2026
+****************************************
+
+Library(s) Used:
+
+    saed32rvt_ss0p7v125c (File: /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p7v125c.db)
+
+Number of ports:                           62
+Number of nets:                          8747
+Number of cells:                         8080
+Number of combinational cells:           7736
+Number of sequential cells:               342
+Number of macros/black boxes:               0
+Number of buf/inv:                       1164
+Number of references:                      68
+
+Combinational area:              19269.960547
+Buf/Inv area:                     1553.582282
+Noncombinational area:            2263.914825
+Macro/Black Box area:                0.000000
+Net Interconnect area:            6295.390289
+
+Total cell area:                 21533.875373
+Total area:                      27829.265662
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ----------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-  Black-
+                                  Total       Total    national    national   boxes   Design
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------
+fpu_bf16_wrapper                  21533.8754    100.0  19269.9605  2263.9148  0.0000  fpu_bf16_wrapper
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------
+Total                                                  19269.9605  2263.9148  0.0000
+
+1

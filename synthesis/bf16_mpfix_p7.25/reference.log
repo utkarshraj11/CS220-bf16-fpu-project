@@ -1,0 +1,162 @@
+ 
+****************************************
+Report : reference
+Design : fpu_bf16_wrapper
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 04:19:38 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ss0p7v125c
+                                  2.033152     464    943.382576  
+AND2X2_RVT         saed32rvt_ss0p7v125c
+                                  2.287296       3      6.861888  
+AND3X1_RVT         saed32rvt_ss0p7v125c
+                                  2.287296      66    150.961540  
+AND4X1_RVT         saed32rvt_ss0p7v125c
+                                  2.541440      19     48.287360  
+AO21X1_RVT         saed32rvt_ss0p7v125c
+                                  2.541440     164    416.796162  
+AO21X2_RVT         saed32rvt_ss0p7v125c
+                                  2.795584       2      5.591168  
+AO22X1_RVT         saed32rvt_ss0p7v125c
+                                  2.541440     226    574.365442  
+AO22X2_RVT         saed32rvt_ss0p7v125c
+                                  2.795584       1      2.795584  
+AO221X1_RVT        saed32rvt_ss0p7v125c
+                                  3.049728      17     51.845375  
+AO222X1_RVT        saed32rvt_ss0p7v125c
+                                  3.303872      31    102.420035  
+AOI21X1_RVT        saed32rvt_ss0p7v125c
+                                  3.049728      81    247.027961  
+AOI22X1_RVT        saed32rvt_ss0p7v125c
+                                  3.049728     102    311.072248  
+AOI22X2_RVT        saed32rvt_ss0p7v125c
+                                  3.303872       1      3.303872  
+AOI221X1_RVT       saed32rvt_ss0p7v125c
+                                  3.558016       8     28.464128  
+AOI222X1_RVT       saed32rvt_ss0p7v125c
+                                  3.812160       3     11.436480  
+DFFSSRX1_RVT       saed32rvt_ss0p7v125c
+                                  7.116032       3     21.348096  n
+DFFX1_RVT          saed32rvt_ss0p7v125c
+                                  6.607744     329   2173.947847  n
+DFFX2_RVT          saed32rvt_ss0p7v125c
+                                  7.116032       6     42.696193  n
+FADDX1_RVT         saed32rvt_ss0p7v125c
+                                  4.828736     442   2134.301236  r
+HADDX1_RVT         saed32rvt_ss0p7v125c
+                                  3.303872     161    531.923409  r
+INVX0_RVT          saed32rvt_ss0p7v125c
+                                  1.270720     572    726.851843  
+INVX1_RVT          saed32rvt_ss0p7v125c
+                                  1.270720     131    166.464321  
+INVX2_RVT          saed32rvt_ss0p7v125c
+                                  1.524864      28     42.696191  
+INVX4_RVT          saed32rvt_ss0p7v125c
+                                  2.033152      23     46.762498  
+INVX8_RVT          saed32rvt_ss0p7v125c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ss0p7v125c
+                                  3.303872      18     59.469698  
+MUX21X2_RVT        saed32rvt_ss0p7v125c
+                                  3.558016       4     14.232064  
+MUX41X1_RVT        saed32rvt_ss0p7v125c
+                                  5.591168       6     33.547008  
+NAND2X0_RVT        saed32rvt_ss0p7v125c
+                                  1.524864     506    771.581163  
+NAND2X1_RVT        saed32rvt_ss0p7v125c
+                                  2.541440       3      7.624320  
+NAND2X2_RVT        saed32rvt_ss0p7v125c
+                                  2.795584       6     16.773504  
+NAND2X4_RVT        saed32rvt_ss0p7v125c
+                                  3.303872       1      3.303872  
+NAND3X0_RVT        saed32rvt_ss0p7v125c
+                                  1.779008     202    359.359622  
+NAND4X0_RVT        saed32rvt_ss0p7v125c
+                                  2.033152      75    152.486408  
+NAND4X1_RVT        saed32rvt_ss0p7v125c
+                                  3.049728       1      3.049728  
+NBUFFX2_RVT        saed32rvt_ss0p7v125c
+                                  2.033152      39     79.292932  
+NBUFFX4_RVT        saed32rvt_ss0p7v125c
+                                  2.541440      10     25.414400  
+NBUFFX8_RVT        saed32rvt_ss0p7v125c
+                                  3.812160       2      7.624320  
+NOR2X0_RVT         saed32rvt_ss0p7v125c
+                                  2.541440     520   1321.548805  
+NOR2X2_RVT         saed32rvt_ss0p7v125c
+                                  2.795584       5     13.977920  
+NOR2X4_RVT         saed32rvt_ss0p7v125c
+                                  3.303872       3      9.911616  
+NOR3X0_RVT         saed32rvt_ss0p7v125c
+                                  2.795584      61    170.530622  
+NOR3X2_RVT         saed32rvt_ss0p7v125c
+                                  3.049728       2      6.099456  
+NOR4X0_RVT         saed32rvt_ss0p7v125c
+                                  3.049728      35    106.740477  
+OA21X1_RVT         saed32rvt_ss0p7v125c
+                                  2.541440     148    376.133121  
+OA21X2_RVT         saed32rvt_ss0p7v125c
+                                  2.795584       5     13.977920  
+OA22X1_RVT         saed32rvt_ss0p7v125c
+                                  2.541440     176    447.293442  
+OA22X2_RVT         saed32rvt_ss0p7v125c
+                                  2.795584       1      2.795584  
+OA221X1_RVT        saed32rvt_ss0p7v125c
+                                  3.049728      10     30.497279  
+OA222X1_RVT        saed32rvt_ss0p7v125c
+                                  3.303872       7     23.127105  
+OAI21X1_RVT        saed32rvt_ss0p7v125c
+                                  3.049728      98    298.873336  
+OAI21X2_RVT        saed32rvt_ss0p7v125c
+                                  3.303872       4     13.215488  
+OAI22X1_RVT        saed32rvt_ss0p7v125c
+                                  3.049728     253    771.581163  
+OAI221X1_RVT       saed32rvt_ss0p7v125c
+                                  3.558016      16     56.928257  
+OAI222X1_RVT       saed32rvt_ss0p7v125c
+                                  3.812160       4     15.248640  
+OR2X1_RVT          saed32rvt_ss0p7v125c
+                                  2.033152     553   1124.333113  
+OR2X2_RVT          saed32rvt_ss0p7v125c
+                                  2.287296      17     38.884033  
+OR2X4_RVT          saed32rvt_ss0p7v125c
+                                  2.795584       2      5.591168  
+OR3X1_RVT          saed32rvt_ss0p7v125c
+                                  2.541440      64    162.652161  
+OR3X2_RVT          saed32rvt_ss0p7v125c
+                                  2.541440       4     10.165760  
+OR4X1_RVT          saed32rvt_ss0p7v125c
+                                  3.558016       6     21.348096  
+OR4X2_RVT          saed32rvt_ss0p7v125c
+                                  3.812160       3     11.436480  
+XNOR2X1_RVT        saed32rvt_ss0p7v125c
+                                  4.320448     213    920.255407  
+XNOR2X2_RVT        saed32rvt_ss0p7v125c
+                                  4.574592      20     91.491842  
+XNOR3X1_RVT        saed32rvt_ss0p7v125c
+                                  6.099456       7     42.696191  
+XOR2X1_RVT         saed32rvt_ss0p7v125c
+                                  4.320448      56    241.945084  
+XOR2X2_RVT         saed32rvt_ss0p7v125c
+                                  4.574592       5     22.872961  
+XOR3X1_RVT         saed32rvt_ss0p7v125c
+                                  7.116032      21    149.436675  
+XOR3X2_RVT         saed32rvt_ss0p7v125c
+                                  7.370176      15    110.552638  
+-----------------------------------------------------------------------------
+Total 69 references                                 16960.554060
+1

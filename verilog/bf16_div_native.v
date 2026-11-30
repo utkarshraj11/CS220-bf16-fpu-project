@@ -471,6 +471,11 @@ endmodule
 // ---------------------------------------------------------------------------
 // Pipelined divider, default (final-project optimization 1).
 //
+// Digit sizes are set by macros (defaults below reproduce the measured
+// 8 + 8 split): BF16_DIV_D1 quotient bits in edge 1 -> 2 (1..8), BF16_DIV_D2
+// in edge 2 -> 3, and the remaining D3 = 16 - D1 - D2 in edge 3 -> 4 before
+// rounding. Any split is bit-identical; only timing/area change.
+//
 // Same interface, four-edge latency and one-op-per-clock throughput as the
 // original, but the 16-bit quotient is computed as two 8-bit "digits" of long
 // division in different pipeline windows, each with a small 16/8 divide that
@@ -485,7 +490,16 @@ endmodule
 // q = floor(a' * 2^15 / b). Since a' * 2^15 = (q1*b + r1) * 2^8,
 // q = q1 * 2^8 + floor(r1 * 2^8 / b) and the remainder is r2: bit-identical.
 // ---------------------------------------------------------------------------
-module bf16_div_pipeline (
+`ifndef BF16_DIV_D1
+`define BF16_DIV_D1 8
+`endif
+`ifndef BF16_DIV_D2
+`define BF16_DIV_D2 8
+`endif
+module bf16_div_pipeline #(
+    parameter integer D1 = `BF16_DIV_D1,
+    parameter integer D2 = `BF16_DIV_D2
+) (
     input wire clk,
     input wire [15:0] opa,
     input wire [15:0] opb,
@@ -497,6 +511,7 @@ module bf16_div_pipeline (
     output reg overflow,
     output reg underflow
 );
+    localparam integer D3 = 16 - D1 - D2;
     // ---------------- edge 1: input registers ----------------
     reg [15:0] opa_r, opb_r;
     reg [1:0]  rmode_r;
@@ -526,8 +541,8 @@ module bf16_div_pipeline (
     reg [3:0]  highest_a, highest_b;
     reg [8:0]  a_prime;
     reg signed [11:0] ea, eb, uexp_a;
-    reg [15:0] num1;
-    reg [7:0]  q1, r1;
+    reg [15:0] num1, q1;
+    reg [7:0]  r1;
     integer i;
 
     always @* begin
@@ -571,7 +586,8 @@ module bf16_div_pipeline (
         end
         // norm_b is 0 only for special cases, whose result does not use q1/r1;
         // force a non-zero divisor so simulation never divides by zero.
-        num1 = {a_prime, 7'b0};
+        // digit 1: q1 = floor(a' * 2^(D1-1) / b) has exactly D1 bits
+        num1 = {7'b0, a_prime} << (D1 - 1);
         q1 = num1 / ((norm_b == 0) ? 8'd1 : norm_b);
         r1 = num1 % ((norm_b == 0) ? 8'd1 : norm_b);
     end
@@ -580,7 +596,8 @@ module bf16_div_pipeline (
     reg [15:0] sp_result_b;
     reg [1:0]  rmode_b;
     reg signed [11:0] uexp_b;
-    reg [7:0]  norm_b_b, q1_b, r1_b;
+    reg [7:0]  norm_b_b, r1_b;
+    reg [15:0] q1_b;
     always @(posedge clk) begin
         sp_b         <= sp_a;
         sp_result_b  <= sp_result_a;
@@ -595,16 +612,16 @@ module bf16_div_pipeline (
     end
 
     // ---------------- edge 2 -> 3: second digit ----------------
-    wire [15:0] num2 = {r1_b, 8'b0};
-    wire [7:0]  q2   = num2 / norm_b_b;
+    wire [15:0] num2 = {8'b0, r1_b} << D2;
+    wire [15:0] q2   = num2 / norm_b_b;
     wire [7:0]  r2   = num2 % norm_b_b;
 
     reg        sp_c, sp_invalid_c, sp_dbz_c, sign_c;
     reg [15:0] sp_result_c;
     reg [1:0]  rmode_c;
     reg signed [11:0] uexp_c;
-    reg [15:0] quotient;
-    reg        rem_nz;
+    reg [15:0] q12_c;          // digits 1 and 2, already shifted into place
+    reg [7:0]  r2_c, norm_b_c;
     always @(posedge clk) begin
         sp_c         <= sp_b;
         sp_result_c  <= sp_result_b;
@@ -613,11 +630,29 @@ module bf16_div_pipeline (
         sign_c       <= sign_b;
         rmode_c      <= rmode_b;
         uexp_c       <= uexp_b;
-        quotient     <= {q1_b, q2};
-        rem_nz       <= (r2 != 0);
+        q12_c        <= (q1_b << (D2 + D3)) | (q2 << D3);
+        r2_c         <= r2;
+        norm_b_c     <= norm_b_b;
     end
 
-    // ---------------- edge 3 -> 4: round, pack ----------------
+    // ---------------- edge 3 -> 4: third digit, round, pack ----------------
+    // With D3 = 0 there is no third digit. Mathematically r2 / b = 0 and
+    // r2 % b = r2 (since r2 < b), but synthesis cannot prove r2 < b and would
+    // build a full, useless divider, so the empty digit is generated away.
+    wire [15:0] q3;
+    wire [7:0]  r3;
+    generate
+        if (D3 > 0) begin : g_digit3
+            wire [15:0] num3 = {8'b0, r2_c} << D3;
+            assign q3 = num3 / norm_b_c;
+            assign r3 = num3 % norm_b_c;
+        end else begin : g_no_digit3
+            assign q3 = 16'd0;
+            assign r3 = r2_c;
+        end
+    endgenerate
+    wire [15:0] quotient = q12_c | q3;
+    wire        rem_nz   = (r3 != 0);
     reg signed [11:0] shift, encoded_exp;
     reg [15:0] truncated;
     reg [8:0]  rounded;
