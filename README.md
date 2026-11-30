@@ -124,3 +124,50 @@ DESIGN=bf16 TAG=_divsingle DEFINES=BF16_DIV_SINGLE_STAGE bash scripts/syn.sh 8.5
 DESIGN=bf16 TAG=_div2 PERIOD=<fmax> bash scripts/netlist_sim.sh
 DESIGN=bf16 TAG=_div2 PERIOD=<fmax> bash scripts/ptpx.sh
 ```
+
+## Final project: optimization 2, pipelined BF16 multiplier
+
+With the divider pipelined, `timing_per_unit.log` showed the multiplier tied as
+the critical path: it also did its whole 8 x 8 multiply, normalization and
+rounding between edges 1 and 2. `verilog/bf16_mul_native.v` now spreads it out:
+
+| Edge 1 -> 2 | Edge 2 -> 3 | Edge 3 -> 4 |
+|---|---|---|
+| special cases, 8 x 8 multiply, exponent sum | leading-one detect, alignment shift, guard/sticky | rounding, overflow/underflow, packing |
+
+Same ports, 4-cycle latency, 1 op/cycle; the original is kept behind
+`` `define BF16_MUL_SINGLE_STAGE ``. The divider's digit sizes are now also
+configurable (`BF16_DIV_D1` / `BF16_DIV_D2`, remaining `16 - D1 - D2` bits in
+the third window; default 8 / 8 / 0). Every split is bit-exact.
+
+Verification:
+```bash
+iverilog -g2012 -o meq.vvp verilog/bf16_mul_native.v test_bench/test_bf16_mul_equiv.v && vvp meq.vvp   # 1,868,352 vectors
+```
+Multiplier and divider equivalence pass (1,868,352 vectors each, also in VCS),
+all ten BF16 testbenches pass, and gate-level simulation passes at 7.25 ns.
+
+Measured results (SAED32 RVT, SS 0.7 V 125 C, same constraints; power from
+PrimeTime PX with the gate-level VCD of the 5,696-vector streaming test):
+
+| BF16 FPU | Original (midterm) | + pipelined divider | **+ pipelined multiplier** |
+|---|---|---|---|
+| fmax | 8.5 ns / 117.6 MHz | 7.75 ns / 129.0 MHz | **7.25 ns / 137.9 MHz (+17.2%)** |
+| Cell area | 13,279 | 16,004 | 16,961 (+27.7%) |
+| Power (PrimeTime) | 0.541 mW | 0.672 mW | 0.763 mW (+41%) |
+| Energy / op | 4.60 pJ | 5.21 pJ | 5.53 pJ (+20%) |
+| Limiting path | divider (single stage) | divider = multiplier | divider stage 1 (6.86 ns); add/sub 6.42, multiplier 6.22 |
+
+What did not work (kept as evidence in `synthesis/`):
+
+| Experiment | Folder | Result |
+|---|---|---|
+| Three-digit divider splits 5/7/4 and 4/6/6 | `bf16_mp575_*`, `bf16_mp466_*` | slower (8.4-9.1 ns) and ~40% larger: each DesignWare divide is sized by its 16-bit dividend, so smaller digits do not get cheaper |
+| 8/8 split with an empty third digit synthesized | `bf16_mp88_*` | met 7.25 ns but +5,535 area: DC cannot prove `r2 < b` and built a useless third divider; now generated away |
+
+Synthesis commands:
+```bash
+DESIGN=bf16 TAG=_mpfix bash scripts/syn.sh 7.25 7 6.75
+DESIGN=bf16 TAG=_mpfix PERIOD=7.25 bash scripts/netlist_sim.sh
+DESIGN=bf16 TAG=_mpfix PERIOD=7.25 bash scripts/ptpx.sh
+```

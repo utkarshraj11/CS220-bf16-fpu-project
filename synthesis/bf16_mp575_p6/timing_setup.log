@@ -1,0 +1,1685 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 20
+Design : fpu_bf16_wrapper
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 03:55:59 2026
+****************************************
+
+Operating Conditions: ss0p7v125c   Library: saed32rvt_ss0p7v125c
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_native_div/norm_b_b_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/r2_c_reg[2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_b_reg[0]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_b_reg[0]/Q (DFFX1_RVT)              0.36       0.36 r
+  U4590/Y (AND2X1_RVT)                                    0.14       0.50 r
+  U3955/Y (OR2X1_RVT)                                     0.13       0.64 r
+  U4596/Y (NAND2X0_RVT)                                   0.07       0.71 f
+  U1463/Y (AO21X1_RVT)                                    0.15       0.86 f
+  U1462/Y (NAND3X0_RVT)                                   0.11       0.97 r
+  U1475/Y (NAND3X0_RVT)                                   0.18       1.15 f
+  U1474/Y (AND3X1_RVT)                                    0.25       1.39 f
+  U4600/Y (OR2X1_RVT)                                     0.14       1.54 f
+  U4599/Y (OA21X1_RVT)                                    0.17       1.71 f
+  U4021/Y (NAND3X0_RVT)                                   0.09       1.80 r
+  U4020/Y (AND2X1_RVT)                                    0.15       1.94 r
+  U4588/Y (OA21X1_RVT)                                    0.19       2.13 r
+  U4589/Y (NAND2X0_RVT)                                   0.10       2.23 f
+  U4765/Y (OA21X1_RVT)                                    0.19       2.42 f
+  U4619/Y (OA21X1_RVT)                                    0.16       2.58 f
+  U4365/Y (OA22X1_RVT)                                    0.25       2.83 f
+  U1447/Y (INVX2_RVT)                                     0.08       2.91 r
+  U4766/Y (OA21X1_RVT)                                    0.15       3.07 r
+  U3787/Y (NAND3X0_RVT)                                   0.13       3.19 f
+  U3786/Y (AND3X1_RVT)                                    0.22       3.42 f
+  U4063/Y (OR2X1_RVT)                                     0.15       3.57 f
+  U4030/Y (OA21X1_RVT)                                    0.16       3.73 f
+  U4511/Y (OA21X1_RVT)                                    0.19       3.92 f
+  U4369/Y (OA21X1_RVT)                                    0.23       4.14 f
+  U4047/Y (OR2X1_RVT)                                     0.17       4.32 f
+  U4046/Y (INVX1_RVT)                                     0.06       4.38 r
+  U4280/Y (AO22X1_RVT)                                    0.17       4.55 r
+  U3816/Y (OR2X2_RVT)                                     0.14       4.70 r
+  U3762/Y (NAND2X0_RVT)                                   0.10       4.79 f
+  U3760/Y (AOI21X1_RVT)                                   0.29       5.08 r
+  U4029/Y (OA21X1_RVT)                                    0.15       5.23 r
+  U4319/Y (OA21X1_RVT)                                    0.20       5.43 r
+  U3747/Y (INVX2_RVT)                                     0.07       5.50 f
+  U3672/Y (OR2X1_RVT)                                     0.18       5.68 f
+  U1427/Y (OA22X1_RVT)                                    0.18       5.87 f
+  U1426/Y (NAND3X0_RVT)                                   0.11       5.98 r
+  U1428/Y (NBUFFX2_RVT)                                   0.15       6.13 r
+  U4162/Y (AND2X1_RVT)                                    0.14       6.27 r
+  U4066/Y (INVX1_RVT)                                     0.05       6.32 f
+  U4159/Y (AOI21X1_RVT)                                   0.25       6.57 r
+  U3750/Y (OA21X1_RVT)                                    0.17       6.74 r
+  U3749/Y (INVX2_RVT)                                     0.07       6.80 f
+  U3755/Y (NAND2X0_RVT)                                   0.12       6.93 r
+  U4106/Y (NOR3X0_RVT)                                    0.24       7.16 f
+  U3855/Y (OR2X1_RVT)                                     0.13       7.30 f
+  U3854/Y (AO21X1_RVT)                                    0.20       7.50 f
+  U4237/Y (AO21X1_RVT)                                    0.21       7.71 f
+  U4233/Y (AO21X1_RVT)                                    0.23       7.93 f
+  U4034/Y (OR2X1_RVT)                                     0.19       8.12 f
+  U4376/Y (OA22X1_RVT)                                    0.23       8.36 f
+  U1495/Y (NAND3X0_RVT)                                   0.09       8.45 r
+  u_native_div/r2_c_reg[2]/D (DFFX1_RVT)                  0.00       8.45 r
+  data arrival time                                                  8.45
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/r2_c_reg[2]/CLK (DFFX1_RVT)                0.00       5.80 r
+  library setup time                                     -0.17       5.63
+  data required time                                                 5.63
+  --------------------------------------------------------------------------
+  data required time                                                 5.63
+  data arrival time                                                 -8.45
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.82
+
+
+  Startpoint: u_native_div/norm_b_b_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/r2_c_reg[4]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_b_reg[0]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_b_reg[0]/Q (DFFX1_RVT)              0.36       0.36 r
+  U4590/Y (AND2X1_RVT)                                    0.14       0.50 r
+  U3955/Y (OR2X1_RVT)                                     0.13       0.64 r
+  U4596/Y (NAND2X0_RVT)                                   0.07       0.71 f
+  U1463/Y (AO21X1_RVT)                                    0.15       0.86 f
+  U1462/Y (NAND3X0_RVT)                                   0.11       0.97 r
+  U1475/Y (NAND3X0_RVT)                                   0.18       1.15 f
+  U1474/Y (AND3X1_RVT)                                    0.25       1.39 f
+  U4600/Y (OR2X1_RVT)                                     0.14       1.54 f
+  U4599/Y (OA21X1_RVT)                                    0.17       1.71 f
+  U4021/Y (NAND3X0_RVT)                                   0.09       1.80 r
+  U4020/Y (AND2X1_RVT)                                    0.15       1.94 r
+  U4588/Y (OA21X1_RVT)                                    0.19       2.13 r
+  U4589/Y (NAND2X0_RVT)                                   0.10       2.23 f
+  U4765/Y (OA21X1_RVT)                                    0.19       2.42 f
+  U4619/Y (OA21X1_RVT)                                    0.16       2.58 f
+  U4365/Y (OA22X1_RVT)                                    0.25       2.83 f
+  U1447/Y (INVX2_RVT)                                     0.08       2.91 r
+  U4766/Y (OA21X1_RVT)                                    0.15       3.07 r
+  U3787/Y (NAND3X0_RVT)                                   0.13       3.19 f
+  U3786/Y (AND3X1_RVT)                                    0.22       3.42 f
+  U4063/Y (OR2X1_RVT)                                     0.15       3.57 f
+  U4030/Y (OA21X1_RVT)                                    0.16       3.73 f
+  U4511/Y (OA21X1_RVT)                                    0.19       3.92 f
+  U4369/Y (OA21X1_RVT)                                    0.23       4.14 f
+  U4047/Y (OR2X1_RVT)                                     0.17       4.32 f
+  U4046/Y (INVX1_RVT)                                     0.06       4.38 r
+  U4280/Y (AO22X1_RVT)                                    0.17       4.55 r
+  U3816/Y (OR2X2_RVT)                                     0.14       4.70 r
+  U3762/Y (NAND2X0_RVT)                                   0.10       4.79 f
+  U3760/Y (AOI21X1_RVT)                                   0.29       5.08 r
+  U4029/Y (OA21X1_RVT)                                    0.15       5.23 r
+  U4319/Y (OA21X1_RVT)                                    0.20       5.43 r
+  U3747/Y (INVX2_RVT)                                     0.07       5.50 f
+  U3672/Y (OR2X1_RVT)                                     0.18       5.68 f
+  U1427/Y (OA22X1_RVT)                                    0.18       5.87 f
+  U1426/Y (NAND3X0_RVT)                                   0.11       5.98 r
+  U1428/Y (NBUFFX2_RVT)                                   0.15       6.13 r
+  U4162/Y (AND2X1_RVT)                                    0.14       6.27 r
+  U4066/Y (INVX1_RVT)                                     0.05       6.32 f
+  U4159/Y (AOI21X1_RVT)                                   0.25       6.57 r
+  U3750/Y (OA21X1_RVT)                                    0.17       6.74 r
+  U3749/Y (INVX2_RVT)                                     0.07       6.80 f
+  U3755/Y (NAND2X0_RVT)                                   0.12       6.93 r
+  U4106/Y (NOR3X0_RVT)                                    0.24       7.16 f
+  U3855/Y (OR2X1_RVT)                                     0.13       7.30 f
+  U3854/Y (AO21X1_RVT)                                    0.20       7.50 f
+  U4237/Y (AO21X1_RVT)                                    0.21       7.71 f
+  U4233/Y (AO21X1_RVT)                                    0.23       7.93 f
+  U4034/Y (OR2X1_RVT)                                     0.19       8.12 f
+  U4375/Y (OA22X1_RVT)                                    0.23       8.36 f
+  U4470/Y (NAND3X0_RVT)                                   0.09       8.45 r
+  u_native_div/r2_c_reg[4]/D (DFFX1_RVT)                  0.00       8.45 r
+  data arrival time                                                  8.45
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/r2_c_reg[4]/CLK (DFFX1_RVT)                0.00       5.80 r
+  library setup time                                     -0.17       5.63
+  data required time                                                 5.63
+  --------------------------------------------------------------------------
+  data required time                                                 5.63
+  data arrival time                                                 -8.45
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.82
+
+
+  Startpoint: u_native_div/norm_b_b_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/r2_c_reg[7]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_b_reg[0]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_b_reg[0]/Q (DFFX1_RVT)              0.36       0.36 r
+  U4590/Y (AND2X1_RVT)                                    0.14       0.50 r
+  U3955/Y (OR2X1_RVT)                                     0.13       0.64 r
+  U4596/Y (NAND2X0_RVT)                                   0.07       0.71 f
+  U1463/Y (AO21X1_RVT)                                    0.15       0.86 f
+  U1462/Y (NAND3X0_RVT)                                   0.11       0.97 r
+  U1475/Y (NAND3X0_RVT)                                   0.18       1.15 f
+  U1474/Y (AND3X1_RVT)                                    0.25       1.39 f
+  U4600/Y (OR2X1_RVT)                                     0.14       1.54 f
+  U4599/Y (OA21X1_RVT)                                    0.17       1.71 f
+  U4021/Y (NAND3X0_RVT)                                   0.09       1.80 r
+  U4020/Y (AND2X1_RVT)                                    0.15       1.94 r
+  U4588/Y (OA21X1_RVT)                                    0.19       2.13 r
+  U4589/Y (NAND2X0_RVT)                                   0.10       2.23 f
+  U4765/Y (OA21X1_RVT)                                    0.19       2.42 f
+  U4619/Y (OA21X1_RVT)                                    0.16       2.58 f
+  U4365/Y (OA22X1_RVT)                                    0.25       2.83 f
+  U1447/Y (INVX2_RVT)                                     0.08       2.91 r
+  U4766/Y (OA21X1_RVT)                                    0.15       3.07 r
+  U3787/Y (NAND3X0_RVT)                                   0.13       3.19 f
+  U3786/Y (AND3X1_RVT)                                    0.22       3.42 f
+  U4063/Y (OR2X1_RVT)                                     0.15       3.57 f
+  U4030/Y (OA21X1_RVT)                                    0.16       3.73 f
+  U4511/Y (OA21X1_RVT)                                    0.19       3.92 f
+  U4369/Y (OA21X1_RVT)                                    0.23       4.14 f
+  U4047/Y (OR2X1_RVT)                                     0.17       4.32 f
+  U4046/Y (INVX1_RVT)                                     0.06       4.38 r
+  U4280/Y (AO22X1_RVT)                                    0.17       4.55 r
+  U3816/Y (OR2X2_RVT)                                     0.14       4.70 r
+  U3762/Y (NAND2X0_RVT)                                   0.10       4.79 f
+  U3760/Y (AOI21X1_RVT)                                   0.29       5.08 r
+  U4029/Y (OA21X1_RVT)                                    0.15       5.23 r
+  U4319/Y (OA21X1_RVT)                                    0.20       5.43 r
+  U3747/Y (INVX2_RVT)                                     0.07       5.50 f
+  U3621/Y (AND2X1_RVT)                                    0.17       5.67 f
+  U3620/Y (AOI22X1_RVT)                                   0.20       5.87 r
+  U4250/Y (NAND3X0_RVT)                                   0.17       6.04 f
+  U3908/Y (OA21X1_RVT)                                    0.26       6.30 f
+  U3906/Y (AND3X1_RVT)                                    0.17       6.47 f
+  U3905/Y (AO21X1_RVT)                                    0.24       6.71 f
+  U4244/Y (AO22X1_RVT)                                    0.22       6.93 f
+  U4243/Y (AND2X1_RVT)                                    0.13       7.06 f
+  U3878/Y (OR2X2_RVT)                                     0.19       7.25 f
+  U3898/Y (OR2X1_RVT)                                     0.15       7.40 f
+  U3870/Y (OA21X1_RVT)                                    0.17       7.57 f
+  U3824/Y (OA21X1_RVT)                                    0.17       7.74 f
+  U3823/Y (OA21X1_RVT)                                    0.20       7.94 f
+  U3869/Y (XNOR2X2_RVT)                                   0.22       8.16 r
+  U5708/Y (OR2X1_RVT)                                     0.12       8.28 r
+  U4520/Y (NAND4X0_RVT)                                   0.14       8.41 f
+  u_native_div/r2_c_reg[7]/D (DFFX1_RVT)                  0.00       8.41 f
+  data arrival time                                                  8.41
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/r2_c_reg[7]/CLK (DFFX1_RVT)                0.00       5.80 r
+  library setup time                                     -0.20       5.60
+  data required time                                                 5.60
+  --------------------------------------------------------------------------
+  data required time                                                 5.60
+  data arrival time                                                 -8.41
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.82
+
+
+  Startpoint: u_native_div/norm_b_b_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/r2_c_reg[3]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_b_reg[0]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_b_reg[0]/Q (DFFX1_RVT)              0.36       0.36 r
+  U4590/Y (AND2X1_RVT)                                    0.14       0.50 r
+  U3955/Y (OR2X1_RVT)                                     0.13       0.64 r
+  U4596/Y (NAND2X0_RVT)                                   0.07       0.71 f
+  U1463/Y (AO21X1_RVT)                                    0.15       0.86 f
+  U1462/Y (NAND3X0_RVT)                                   0.11       0.97 r
+  U1475/Y (NAND3X0_RVT)                                   0.18       1.15 f
+  U1474/Y (AND3X1_RVT)                                    0.25       1.39 f
+  U4600/Y (OR2X1_RVT)                                     0.14       1.54 f
+  U4599/Y (OA21X1_RVT)                                    0.17       1.71 f
+  U4021/Y (NAND3X0_RVT)                                   0.09       1.80 r
+  U4020/Y (AND2X1_RVT)                                    0.15       1.94 r
+  U4588/Y (OA21X1_RVT)                                    0.19       2.13 r
+  U4589/Y (NAND2X0_RVT)                                   0.10       2.23 f
+  U4765/Y (OA21X1_RVT)                                    0.19       2.42 f
+  U4619/Y (OA21X1_RVT)                                    0.16       2.58 f
+  U4365/Y (OA22X1_RVT)                                    0.25       2.83 f
+  U1447/Y (INVX2_RVT)                                     0.08       2.91 r
+  U4766/Y (OA21X1_RVT)                                    0.15       3.07 r
+  U3787/Y (NAND3X0_RVT)                                   0.13       3.19 f
+  U3786/Y (AND3X1_RVT)                                    0.22       3.42 f
+  U4063/Y (OR2X1_RVT)                                     0.15       3.57 f
+  U4030/Y (OA21X1_RVT)                                    0.16       3.73 f
+  U4511/Y (OA21X1_RVT)                                    0.19       3.92 f
+  U4369/Y (OA21X1_RVT)                                    0.23       4.14 f
+  U4047/Y (OR2X1_RVT)                                     0.17       4.32 f
+  U4046/Y (INVX1_RVT)                                     0.06       4.38 r
+  U4280/Y (AO22X1_RVT)                                    0.17       4.55 r
+  U3816/Y (OR2X2_RVT)                                     0.14       4.70 r
+  U3762/Y (NAND2X0_RVT)                                   0.10       4.79 f
+  U3760/Y (AOI21X1_RVT)                                   0.29       5.08 r
+  U4029/Y (OA21X1_RVT)                                    0.15       5.23 r
+  U4319/Y (OA21X1_RVT)                                    0.20       5.43 r
+  U3747/Y (INVX2_RVT)                                     0.07       5.50 f
+  U3672/Y (OR2X1_RVT)                                     0.18       5.68 f
+  U1427/Y (OA22X1_RVT)                                    0.18       5.87 f
+  U1426/Y (NAND3X0_RVT)                                   0.11       5.98 r
+  U1428/Y (NBUFFX2_RVT)                                   0.15       6.13 r
+  U4162/Y (AND2X1_RVT)                                    0.14       6.27 r
+  U4066/Y (INVX1_RVT)                                     0.05       6.32 f
+  U4159/Y (AOI21X1_RVT)                                   0.25       6.57 r
+  U3750/Y (OA21X1_RVT)                                    0.17       6.74 r
+  U3749/Y (INVX2_RVT)                                     0.07       6.80 f
+  U3755/Y (NAND2X0_RVT)                                   0.12       6.93 r
+  U4106/Y (NOR3X0_RVT)                                    0.24       7.16 f
+  U3855/Y (OR2X1_RVT)                                     0.13       7.30 f
+  U3854/Y (AO21X1_RVT)                                    0.20       7.50 f
+  U4237/Y (AO21X1_RVT)                                    0.21       7.71 f
+  U4233/Y (AO21X1_RVT)                                    0.23       7.93 f
+  U4037/Y (OR2X1_RVT)                                     0.19       8.12 f
+  U4374/Y (OA22X1_RVT)                                    0.23       8.35 f
+  U1496/Y (NAND3X0_RVT)                                   0.09       8.45 r
+  u_native_div/r2_c_reg[3]/D (DFFX1_RVT)                  0.00       8.45 r
+  data arrival time                                                  8.45
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/r2_c_reg[3]/CLK (DFFX1_RVT)                0.00       5.80 r
+  library setup time                                     -0.17       5.63
+  data required time                                                 5.63
+  --------------------------------------------------------------------------
+  data required time                                                 5.63
+  data arrival time                                                 -8.45
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.82
+
+
+  Startpoint: u_native_div/norm_b_b_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/r2_c_reg[6]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_b_reg[0]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_b_reg[0]/Q (DFFX1_RVT)              0.36       0.36 r
+  U4590/Y (AND2X1_RVT)                                    0.14       0.50 r
+  U3955/Y (OR2X1_RVT)                                     0.13       0.64 r
+  U4596/Y (NAND2X0_RVT)                                   0.07       0.71 f
+  U1463/Y (AO21X1_RVT)                                    0.15       0.86 f
+  U1462/Y (NAND3X0_RVT)                                   0.11       0.97 r
+  U1475/Y (NAND3X0_RVT)                                   0.18       1.15 f
+  U1474/Y (AND3X1_RVT)                                    0.25       1.39 f
+  U4600/Y (OR2X1_RVT)                                     0.14       1.54 f
+  U4599/Y (OA21X1_RVT)                                    0.17       1.71 f
+  U4021/Y (NAND3X0_RVT)                                   0.09       1.80 r
+  U4020/Y (AND2X1_RVT)                                    0.15       1.94 r
+  U4588/Y (OA21X1_RVT)                                    0.19       2.13 r
+  U4589/Y (NAND2X0_RVT)                                   0.10       2.23 f
+  U4765/Y (OA21X1_RVT)                                    0.19       2.42 f
+  U4619/Y (OA21X1_RVT)                                    0.16       2.58 f
+  U4365/Y (OA22X1_RVT)                                    0.25       2.83 f
+  U1447/Y (INVX2_RVT)                                     0.08       2.91 r
+  U4766/Y (OA21X1_RVT)                                    0.15       3.07 r
+  U3787/Y (NAND3X0_RVT)                                   0.13       3.19 f
+  U3786/Y (AND3X1_RVT)                                    0.22       3.42 f
+  U4063/Y (OR2X1_RVT)                                     0.15       3.57 f
+  U4030/Y (OA21X1_RVT)                                    0.16       3.73 f
+  U4511/Y (OA21X1_RVT)                                    0.19       3.92 f
+  U4369/Y (OA21X1_RVT)                                    0.23       4.14 f
+  U4047/Y (OR2X1_RVT)                                     0.17       4.32 f
+  U4046/Y (INVX1_RVT)                                     0.06       4.38 r
+  U4280/Y (AO22X1_RVT)                                    0.17       4.55 r
+  U3816/Y (OR2X2_RVT)                                     0.14       4.70 r
+  U3762/Y (NAND2X0_RVT)                                   0.10       4.79 f
+  U3760/Y (AOI21X1_RVT)                                   0.29       5.08 r
+  U4029/Y (OA21X1_RVT)                                    0.15       5.23 r
+  U4319/Y (OA21X1_RVT)                                    0.20       5.43 r
+  U3747/Y (INVX2_RVT)                                     0.07       5.50 f
+  U3672/Y (OR2X1_RVT)                                     0.18       5.68 f
+  U1427/Y (OA22X1_RVT)                                    0.18       5.87 f
+  U1426/Y (NAND3X0_RVT)                                   0.11       5.98 r
+  U1428/Y (NBUFFX2_RVT)                                   0.15       6.13 r
+  U4162/Y (AND2X1_RVT)                                    0.14       6.27 r
+  U4066/Y (INVX1_RVT)                                     0.05       6.32 f
+  U4159/Y (AOI21X1_RVT)                                   0.25       6.57 r
+  U3750/Y (OA21X1_RVT)                                    0.17       6.74 r
+  U3749/Y (INVX2_RVT)                                     0.07       6.80 f
+  U3755/Y (NAND2X0_RVT)                                   0.12       6.93 r
+  U3793/Y (OR2X2_RVT)                                     0.18       7.11 r
+  U3792/Y (OA21X1_RVT)                                    0.18       7.28 r
+  U4247/Y (INVX1_RVT)                                     0.06       7.34 f
+  U4246/Y (AO21X1_RVT)                                    0.19       7.53 f
+  U4230/Y (AO21X1_RVT)                                    0.22       7.75 f
+  U4074/Y (AO21X1_RVT)                                    0.21       7.96 f
+  U4075/Y (OR2X2_RVT)                                     0.20       8.16 f
+  U1450/Y (OA22X1_RVT)                                    0.18       8.34 f
+  U3859/Y (NAND3X0_RVT)                                   0.09       8.43 r
+  u_native_div/r2_c_reg[6]/D (DFFX1_RVT)                  0.00       8.43 r
+  data arrival time                                                  8.43
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/r2_c_reg[6]/CLK (DFFX1_RVT)                0.00       5.80 r
+  library setup time                                     -0.17       5.63
+  data required time                                                 5.63
+  --------------------------------------------------------------------------
+  data required time                                                 5.63
+  data arrival time                                                 -8.43
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.80
+
+
+  Startpoint: u_native_div/norm_b_b_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/r2_c_reg[5]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_b_reg[0]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_b_reg[0]/Q (DFFX1_RVT)              0.36       0.36 r
+  U4590/Y (AND2X1_RVT)                                    0.14       0.50 r
+  U3955/Y (OR2X1_RVT)                                     0.13       0.64 r
+  U4596/Y (NAND2X0_RVT)                                   0.07       0.71 f
+  U1463/Y (AO21X1_RVT)                                    0.15       0.86 f
+  U1462/Y (NAND3X0_RVT)                                   0.11       0.97 r
+  U1475/Y (NAND3X0_RVT)                                   0.18       1.15 f
+  U1474/Y (AND3X1_RVT)                                    0.25       1.39 f
+  U4600/Y (OR2X1_RVT)                                     0.14       1.54 f
+  U4599/Y (OA21X1_RVT)                                    0.17       1.71 f
+  U4021/Y (NAND3X0_RVT)                                   0.09       1.80 r
+  U4020/Y (AND2X1_RVT)                                    0.15       1.94 r
+  U4588/Y (OA21X1_RVT)                                    0.19       2.13 r
+  U4589/Y (NAND2X0_RVT)                                   0.10       2.23 f
+  U4765/Y (OA21X1_RVT)                                    0.19       2.42 f
+  U4619/Y (OA21X1_RVT)                                    0.16       2.58 f
+  U4365/Y (OA22X1_RVT)                                    0.25       2.83 f
+  U1447/Y (INVX2_RVT)                                     0.08       2.91 r
+  U4766/Y (OA21X1_RVT)                                    0.15       3.07 r
+  U3787/Y (NAND3X0_RVT)                                   0.13       3.19 f
+  U3786/Y (AND3X1_RVT)                                    0.22       3.42 f
+  U4063/Y (OR2X1_RVT)                                     0.15       3.57 f
+  U4030/Y (OA21X1_RVT)                                    0.16       3.73 f
+  U4511/Y (OA21X1_RVT)                                    0.19       3.92 f
+  U4369/Y (OA21X1_RVT)                                    0.23       4.14 f
+  U4047/Y (OR2X1_RVT)                                     0.17       4.32 f
+  U4046/Y (INVX1_RVT)                                     0.06       4.38 r
+  U4280/Y (AO22X1_RVT)                                    0.17       4.55 r
+  U3816/Y (OR2X2_RVT)                                     0.14       4.70 r
+  U3762/Y (NAND2X0_RVT)                                   0.10       4.79 f
+  U3760/Y (AOI21X1_RVT)                                   0.29       5.08 r
+  U4029/Y (OA21X1_RVT)                                    0.15       5.23 r
+  U4319/Y (OA21X1_RVT)                                    0.20       5.43 r
+  U3747/Y (INVX2_RVT)                                     0.07       5.50 f
+  U3672/Y (OR2X1_RVT)                                     0.18       5.68 f
+  U1427/Y (OA22X1_RVT)                                    0.18       5.87 f
+  U1426/Y (NAND3X0_RVT)                                   0.11       5.98 r
+  U1428/Y (NBUFFX2_RVT)                                   0.15       6.13 r
+  U4162/Y (AND2X1_RVT)                                    0.14       6.27 r
+  U4066/Y (INVX1_RVT)                                     0.05       6.32 f
+  U4159/Y (AOI21X1_RVT)                                   0.25       6.57 r
+  U3750/Y (OA21X1_RVT)                                    0.17       6.74 r
+  U3749/Y (INVX2_RVT)                                     0.07       6.80 f
+  U3755/Y (NAND2X0_RVT)                                   0.12       6.93 r
+  U3793/Y (OR2X2_RVT)                                     0.18       7.11 r
+  U3792/Y (OA21X1_RVT)                                    0.18       7.28 r
+  U4247/Y (INVX1_RVT)                                     0.06       7.34 f
+  U4246/Y (AO21X1_RVT)                                    0.19       7.53 f
+  U4230/Y (AO21X1_RVT)                                    0.22       7.75 f
+  U4074/Y (AO21X1_RVT)                                    0.21       7.96 f
+  U4075/Y (OR2X2_RVT)                                     0.20       8.16 f
+  U1448/Y (OA22X1_RVT)                                    0.18       8.34 f
+  U4460/Y (NAND3X0_RVT)                                   0.09       8.43 r
+  u_native_div/r2_c_reg[5]/D (DFFX1_RVT)                  0.00       8.43 r
+  data arrival time                                                  8.43
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/r2_c_reg[5]/CLK (DFFX1_RVT)                0.00       5.80 r
+  library setup time                                     -0.17       5.63
+  data required time                                                 5.63
+  --------------------------------------------------------------------------
+  data required time                                                 5.63
+  data arrival time                                                 -8.43
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.80
+
+
+  Startpoint: u_native_div/norm_b_b_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/r2_c_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_b_reg[0]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_b_reg[0]/Q (DFFX1_RVT)              0.36       0.36 r
+  U4590/Y (AND2X1_RVT)                                    0.14       0.50 r
+  U3955/Y (OR2X1_RVT)                                     0.13       0.64 r
+  U4596/Y (NAND2X0_RVT)                                   0.07       0.71 f
+  U1463/Y (AO21X1_RVT)                                    0.15       0.86 f
+  U1462/Y (NAND3X0_RVT)                                   0.11       0.97 r
+  U1475/Y (NAND3X0_RVT)                                   0.18       1.15 f
+  U1474/Y (AND3X1_RVT)                                    0.25       1.39 f
+  U4600/Y (OR2X1_RVT)                                     0.14       1.54 f
+  U4599/Y (OA21X1_RVT)                                    0.17       1.71 f
+  U4021/Y (NAND3X0_RVT)                                   0.09       1.80 r
+  U4020/Y (AND2X1_RVT)                                    0.15       1.94 r
+  U4588/Y (OA21X1_RVT)                                    0.19       2.13 r
+  U4589/Y (NAND2X0_RVT)                                   0.10       2.23 f
+  U4765/Y (OA21X1_RVT)                                    0.19       2.42 f
+  U4619/Y (OA21X1_RVT)                                    0.16       2.58 f
+  U4365/Y (OA22X1_RVT)                                    0.25       2.83 f
+  U1447/Y (INVX2_RVT)                                     0.08       2.91 r
+  U4766/Y (OA21X1_RVT)                                    0.15       3.07 r
+  U3787/Y (NAND3X0_RVT)                                   0.13       3.19 f
+  U3786/Y (AND3X1_RVT)                                    0.22       3.42 f
+  U4063/Y (OR2X1_RVT)                                     0.15       3.57 f
+  U4030/Y (OA21X1_RVT)                                    0.16       3.73 f
+  U4511/Y (OA21X1_RVT)                                    0.19       3.92 f
+  U4369/Y (OA21X1_RVT)                                    0.23       4.14 f
+  U4047/Y (OR2X1_RVT)                                     0.17       4.32 f
+  U4046/Y (INVX1_RVT)                                     0.06       4.38 r
+  U4280/Y (AO22X1_RVT)                                    0.17       4.55 r
+  U3816/Y (OR2X2_RVT)                                     0.14       4.70 r
+  U3762/Y (NAND2X0_RVT)                                   0.10       4.79 f
+  U3760/Y (AOI21X1_RVT)                                   0.29       5.08 r
+  U4029/Y (OA21X1_RVT)                                    0.15       5.23 r
+  U4319/Y (OA21X1_RVT)                                    0.20       5.43 r
+  U3747/Y (INVX2_RVT)                                     0.07       5.50 f
+  U3672/Y (OR2X1_RVT)                                     0.18       5.68 f
+  U1427/Y (OA22X1_RVT)                                    0.18       5.87 f
+  U1426/Y (NAND3X0_RVT)                                   0.11       5.98 r
+  U1428/Y (NBUFFX2_RVT)                                   0.15       6.13 r
+  U4162/Y (AND2X1_RVT)                                    0.14       6.27 r
+  U4066/Y (INVX1_RVT)                                     0.05       6.32 f
+  U4159/Y (AOI21X1_RVT)                                   0.25       6.57 r
+  U3750/Y (OA21X1_RVT)                                    0.17       6.74 r
+  U3749/Y (INVX2_RVT)                                     0.07       6.80 f
+  U3755/Y (NAND2X0_RVT)                                   0.12       6.93 r
+  U4106/Y (NOR3X0_RVT)                                    0.24       7.16 f
+  U3855/Y (OR2X1_RVT)                                     0.13       7.30 f
+  U3854/Y (AO21X1_RVT)                                    0.20       7.50 f
+  U4237/Y (AO21X1_RVT)                                    0.21       7.71 f
+  U4233/Y (AO21X1_RVT)                                    0.23       7.93 f
+  U4232/Y (AND2X1_RVT)                                    0.20       8.13 f
+  U4383/Y (NAND2X0_RVT)                                   0.12       8.25 r
+  U4481/Y (NAND3X0_RVT)                                   0.13       8.38 f
+  u_native_div/r2_c_reg[1]/D (DFFX1_RVT)                  0.00       8.38 f
+  data arrival time                                                  8.38
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/r2_c_reg[1]/CLK (DFFX1_RVT)                0.00       5.80 r
+  library setup time                                     -0.19       5.61
+  data required time                                                 5.61
+  --------------------------------------------------------------------------
+  data required time                                                 5.61
+  data arrival time                                                 -8.38
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.78
+
+
+  Startpoint: u_native_div/norm_b_c_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/result_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_c_reg[3]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_c_reg[3]/Q (DFFX1_RVT)              0.35       0.35 f
+  U6095/Y (OR2X1_RVT)                                     0.20       0.55 f
+  U7325/Y (OR3X1_RVT)                                     0.22       0.77 f
+  U7326/Y (OA21X1_RVT)                                    0.20       0.97 f
+  U3405/Y (INVX1_RVT)                                     0.08       1.05 r
+  U7328/Y (NAND2X0_RVT)                                   0.07       1.12 f
+  U4976/Y (OA21X1_RVT)                                    0.19       1.31 f
+  U4939/Y (OAI22X2_RVT)                                   0.32       1.63 r
+  U1550/Y (INVX1_RVT)                                     0.06       1.69 f
+  U4184/Y (AND2X1_RVT)                                    0.13       1.81 f
+  U4956/Y (AO22X1_RVT)                                    0.23       2.04 f
+  U7354/Y (AND2X1_RVT)                                    0.15       2.19 f
+  U4186/Y (OA22X1_RVT)                                    0.18       2.37 f
+  U4185/Y (AO21X1_RVT)                                    0.22       2.59 f
+  U4651/Y (OA21X1_RVT)                                    0.21       2.79 f
+  U3944/Y (AND2X1_RVT)                                    0.15       2.95 f
+  U3942/Y (NAND2X0_RVT)                                   0.09       3.04 r
+  U4272/Y (AND3X1_RVT)                                    0.21       3.25 r
+  U2769/Y (NBUFFX2_RVT)                                   0.14       3.38 r
+  U4271/Y (NAND2X0_RVT)                                   0.08       3.46 f
+  U4270/Y (OA21X1_RVT)                                    0.18       3.64 f
+  U4269/Y (OA21X1_RVT)                                    0.18       3.83 f
+  U4056/Y (OAI22X2_RVT)                                   0.31       4.13 r
+  U4331/Y (AO21X1_RVT)                                    0.14       4.27 r
+  U3811/Y (AND2X1_RVT)                                    0.15       4.42 r
+  U2567/Y (INVX1_RVT)                                     0.06       4.48 f
+  U4311/Y (AND2X1_RVT)                                    0.15       4.64 f
+  U4346/Y (AO21X1_RVT)                                    0.21       4.85 f
+  U4345/Y (INVX2_RVT)                                     0.09       4.93 r
+  U4653/Y (NAND2X0_RVT)                                   0.12       5.05 f
+  U4466/Y (OA21X1_RVT)                                    0.25       5.30 f
+  U7440/Y (OA21X1_RVT)                                    0.17       5.47 f
+  U3928/Y (OA21X1_RVT)                                    0.18       5.64 f
+  U1804/Y (INVX2_RVT)                                     0.08       5.73 r
+  U4263/Y (AND2X1_RVT)                                    0.16       5.89 r
+  U2376/Y (INVX1_RVT)                                     0.07       5.96 f
+  U4199/Y (OA22X1_RVT)                                    0.21       6.17 f
+  U3982/Y (NAND3X0_RVT)                                   0.16       6.33 r
+  U4952/Y (OR2X1_RVT)                                     0.18       6.50 r
+  U4997/Y (AND2X1_RVT)                                    0.14       6.64 r
+  U2273/Y (INVX0_RVT)                                     0.05       6.69 f
+  U4274/Y (OA21X1_RVT)                                    0.19       6.88 f
+  U4192/Y (AND2X1_RVT)                                    0.13       7.01 f
+  U4191/Y (NAND3X0_RVT)                                   0.08       7.10 r
+  U1484/Y (NAND3X0_RVT)                                   0.16       7.26 f
+  U3857/Y (NAND3X0_RVT)                                   0.18       7.44 r
+  U4805/Y (AND2X1_RVT)                                    0.18       7.62 r
+  U1553/Y (INVX1_RVT)                                     0.06       7.68 f
+  U3740/Y (OA21X1_RVT)                                    0.20       7.88 f
+  U1544/Y (NAND2X0_RVT)                                   0.22       8.11 r
+  U3737/Y (OA21X1_RVT)                                    0.23       8.34 r
+  U2199/Y (INVX1_RVT)                                     0.05       8.39 f
+  u_native_div/result_reg[1]/D (DFFX1_RVT)                0.00       8.39 f
+  data arrival time                                                  8.39
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/result_reg[1]/CLK (DFFX1_RVT)              0.00       5.80 r
+  library setup time                                     -0.16       5.64
+  data required time                                                 5.64
+  --------------------------------------------------------------------------
+  data required time                                                 5.64
+  data arrival time                                                 -8.39
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.75
+
+
+  Startpoint: u_native_div/norm_b_c_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/result_reg[4]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_c_reg[3]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_c_reg[3]/Q (DFFX1_RVT)              0.35       0.35 f
+  U6095/Y (OR2X1_RVT)                                     0.20       0.55 f
+  U7325/Y (OR3X1_RVT)                                     0.22       0.77 f
+  U7326/Y (OA21X1_RVT)                                    0.20       0.97 f
+  U3405/Y (INVX1_RVT)                                     0.08       1.05 r
+  U7328/Y (NAND2X0_RVT)                                   0.07       1.12 f
+  U4976/Y (OA21X1_RVT)                                    0.19       1.31 f
+  U4939/Y (OAI22X2_RVT)                                   0.32       1.63 r
+  U1550/Y (INVX1_RVT)                                     0.06       1.69 f
+  U4184/Y (AND2X1_RVT)                                    0.13       1.81 f
+  U4956/Y (AO22X1_RVT)                                    0.23       2.04 f
+  U7354/Y (AND2X1_RVT)                                    0.15       2.19 f
+  U4186/Y (OA22X1_RVT)                                    0.18       2.37 f
+  U4185/Y (AO21X1_RVT)                                    0.22       2.59 f
+  U4651/Y (OA21X1_RVT)                                    0.21       2.79 f
+  U3944/Y (AND2X1_RVT)                                    0.15       2.95 f
+  U3942/Y (NAND2X0_RVT)                                   0.09       3.04 r
+  U4272/Y (AND3X1_RVT)                                    0.21       3.25 r
+  U2769/Y (NBUFFX2_RVT)                                   0.14       3.38 r
+  U4271/Y (NAND2X0_RVT)                                   0.08       3.46 f
+  U4270/Y (OA21X1_RVT)                                    0.18       3.64 f
+  U4269/Y (OA21X1_RVT)                                    0.18       3.83 f
+  U4056/Y (OAI22X2_RVT)                                   0.31       4.13 r
+  U4331/Y (AO21X1_RVT)                                    0.14       4.27 r
+  U3811/Y (AND2X1_RVT)                                    0.15       4.42 r
+  U2567/Y (INVX1_RVT)                                     0.06       4.48 f
+  U4311/Y (AND2X1_RVT)                                    0.15       4.64 f
+  U4346/Y (AO21X1_RVT)                                    0.21       4.85 f
+  U4345/Y (INVX2_RVT)                                     0.09       4.93 r
+  U4653/Y (NAND2X0_RVT)                                   0.12       5.05 f
+  U4466/Y (OA21X1_RVT)                                    0.25       5.30 f
+  U7440/Y (OA21X1_RVT)                                    0.17       5.47 f
+  U3928/Y (OA21X1_RVT)                                    0.18       5.64 f
+  U1804/Y (INVX2_RVT)                                     0.08       5.73 r
+  U4263/Y (AND2X1_RVT)                                    0.16       5.89 r
+  U2376/Y (INVX1_RVT)                                     0.07       5.96 f
+  U4199/Y (OA22X1_RVT)                                    0.21       6.17 f
+  U3982/Y (NAND3X0_RVT)                                   0.16       6.33 r
+  U4952/Y (OR2X1_RVT)                                     0.18       6.50 r
+  U4997/Y (AND2X1_RVT)                                    0.14       6.64 r
+  U2273/Y (INVX0_RVT)                                     0.05       6.69 f
+  U4274/Y (OA21X1_RVT)                                    0.19       6.88 f
+  U4192/Y (AND2X1_RVT)                                    0.13       7.01 f
+  U4191/Y (NAND3X0_RVT)                                   0.08       7.10 r
+  U1484/Y (NAND3X0_RVT)                                   0.16       7.26 f
+  U3857/Y (NAND3X0_RVT)                                   0.18       7.44 r
+  U4805/Y (AND2X1_RVT)                                    0.18       7.62 r
+  U1553/Y (INVX1_RVT)                                     0.06       7.68 f
+  U3740/Y (OA21X1_RVT)                                    0.20       7.88 f
+  U1544/Y (NAND2X0_RVT)                                   0.22       8.11 r
+  U4485/Y (OA21X1_RVT)                                    0.23       8.34 r
+  U2201/Y (INVX1_RVT)                                     0.05       8.39 f
+  u_native_div/result_reg[4]/D (DFFX1_RVT)                0.00       8.39 f
+  data arrival time                                                  8.39
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/result_reg[4]/CLK (DFFX1_RVT)              0.00       5.80 r
+  library setup time                                     -0.16       5.64
+  data required time                                                 5.64
+  --------------------------------------------------------------------------
+  data required time                                                 5.64
+  data arrival time                                                 -8.39
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.75
+
+
+  Startpoint: u_native_div/norm_b_c_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/result_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_c_reg[3]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_c_reg[3]/Q (DFFX1_RVT)              0.35       0.35 f
+  U6095/Y (OR2X1_RVT)                                     0.20       0.55 f
+  U7325/Y (OR3X1_RVT)                                     0.22       0.77 f
+  U7326/Y (OA21X1_RVT)                                    0.20       0.97 f
+  U3405/Y (INVX1_RVT)                                     0.08       1.05 r
+  U7328/Y (NAND2X0_RVT)                                   0.07       1.12 f
+  U4976/Y (OA21X1_RVT)                                    0.19       1.31 f
+  U4939/Y (OAI22X2_RVT)                                   0.32       1.63 r
+  U1550/Y (INVX1_RVT)                                     0.06       1.69 f
+  U4184/Y (AND2X1_RVT)                                    0.13       1.81 f
+  U4956/Y (AO22X1_RVT)                                    0.23       2.04 f
+  U7354/Y (AND2X1_RVT)                                    0.15       2.19 f
+  U4186/Y (OA22X1_RVT)                                    0.18       2.37 f
+  U4185/Y (AO21X1_RVT)                                    0.22       2.59 f
+  U4651/Y (OA21X1_RVT)                                    0.21       2.79 f
+  U3944/Y (AND2X1_RVT)                                    0.15       2.95 f
+  U3942/Y (NAND2X0_RVT)                                   0.09       3.04 r
+  U4272/Y (AND3X1_RVT)                                    0.21       3.25 r
+  U2769/Y (NBUFFX2_RVT)                                   0.14       3.38 r
+  U4271/Y (NAND2X0_RVT)                                   0.08       3.46 f
+  U4270/Y (OA21X1_RVT)                                    0.18       3.64 f
+  U4269/Y (OA21X1_RVT)                                    0.18       3.83 f
+  U4056/Y (OAI22X2_RVT)                                   0.31       4.13 r
+  U4331/Y (AO21X1_RVT)                                    0.14       4.27 r
+  U3811/Y (AND2X1_RVT)                                    0.15       4.42 r
+  U2567/Y (INVX1_RVT)                                     0.06       4.48 f
+  U4311/Y (AND2X1_RVT)                                    0.15       4.64 f
+  U4346/Y (AO21X1_RVT)                                    0.21       4.85 f
+  U4345/Y (INVX2_RVT)                                     0.09       4.93 r
+  U4653/Y (NAND2X0_RVT)                                   0.12       5.05 f
+  U4466/Y (OA21X1_RVT)                                    0.25       5.30 f
+  U7440/Y (OA21X1_RVT)                                    0.17       5.47 f
+  U3928/Y (OA21X1_RVT)                                    0.18       5.64 f
+  U1804/Y (INVX2_RVT)                                     0.08       5.73 r
+  U4263/Y (AND2X1_RVT)                                    0.16       5.89 r
+  U2376/Y (INVX1_RVT)                                     0.07       5.96 f
+  U4199/Y (OA22X1_RVT)                                    0.21       6.17 f
+  U3982/Y (NAND3X0_RVT)                                   0.16       6.33 r
+  U4952/Y (OR2X1_RVT)                                     0.18       6.50 r
+  U4997/Y (AND2X1_RVT)                                    0.14       6.64 r
+  U2273/Y (INVX0_RVT)                                     0.05       6.69 f
+  U4274/Y (OA21X1_RVT)                                    0.19       6.88 f
+  U4192/Y (AND2X1_RVT)                                    0.13       7.01 f
+  U4191/Y (NAND3X0_RVT)                                   0.08       7.10 r
+  U1484/Y (NAND3X0_RVT)                                   0.16       7.26 f
+  U3857/Y (NAND3X0_RVT)                                   0.18       7.44 r
+  U4805/Y (AND2X1_RVT)                                    0.18       7.62 r
+  U1553/Y (INVX1_RVT)                                     0.06       7.68 f
+  U3740/Y (OA21X1_RVT)                                    0.20       7.88 f
+  U1544/Y (NAND2X0_RVT)                                   0.22       8.11 r
+  U4121/Y (OA21X1_RVT)                                    0.23       8.34 r
+  U1751/Y (INVX1_RVT)                                     0.05       8.39 f
+  u_native_div/result_reg[0]/D (DFFX1_RVT)                0.00       8.39 f
+  data arrival time                                                  8.39
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/result_reg[0]/CLK (DFFX1_RVT)              0.00       5.80 r
+  library setup time                                     -0.16       5.64
+  data required time                                                 5.64
+  --------------------------------------------------------------------------
+  data required time                                                 5.64
+  data arrival time                                                 -8.39
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.75
+
+
+  Startpoint: u_native_div/norm_b_c_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/result_reg[5]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_c_reg[3]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_c_reg[3]/Q (DFFX1_RVT)              0.35       0.35 f
+  U6095/Y (OR2X1_RVT)                                     0.20       0.55 f
+  U7325/Y (OR3X1_RVT)                                     0.22       0.77 f
+  U7326/Y (OA21X1_RVT)                                    0.20       0.97 f
+  U3405/Y (INVX1_RVT)                                     0.08       1.05 r
+  U7328/Y (NAND2X0_RVT)                                   0.07       1.12 f
+  U4976/Y (OA21X1_RVT)                                    0.19       1.31 f
+  U4939/Y (OAI22X2_RVT)                                   0.32       1.63 r
+  U1550/Y (INVX1_RVT)                                     0.06       1.69 f
+  U4184/Y (AND2X1_RVT)                                    0.13       1.81 f
+  U4956/Y (AO22X1_RVT)                                    0.23       2.04 f
+  U7354/Y (AND2X1_RVT)                                    0.15       2.19 f
+  U4186/Y (OA22X1_RVT)                                    0.18       2.37 f
+  U4185/Y (AO21X1_RVT)                                    0.22       2.59 f
+  U4651/Y (OA21X1_RVT)                                    0.21       2.79 f
+  U3944/Y (AND2X1_RVT)                                    0.15       2.95 f
+  U3942/Y (NAND2X0_RVT)                                   0.09       3.04 r
+  U4272/Y (AND3X1_RVT)                                    0.21       3.25 r
+  U2769/Y (NBUFFX2_RVT)                                   0.14       3.38 r
+  U4271/Y (NAND2X0_RVT)                                   0.08       3.46 f
+  U4270/Y (OA21X1_RVT)                                    0.18       3.64 f
+  U4269/Y (OA21X1_RVT)                                    0.18       3.83 f
+  U4056/Y (OAI22X2_RVT)                                   0.31       4.13 r
+  U4331/Y (AO21X1_RVT)                                    0.14       4.27 r
+  U3811/Y (AND2X1_RVT)                                    0.15       4.42 r
+  U2567/Y (INVX1_RVT)                                     0.06       4.48 f
+  U4311/Y (AND2X1_RVT)                                    0.15       4.64 f
+  U4346/Y (AO21X1_RVT)                                    0.21       4.85 f
+  U4345/Y (INVX2_RVT)                                     0.09       4.93 r
+  U4653/Y (NAND2X0_RVT)                                   0.12       5.05 f
+  U4466/Y (OA21X1_RVT)                                    0.25       5.30 f
+  U7440/Y (OA21X1_RVT)                                    0.17       5.47 f
+  U3928/Y (OA21X1_RVT)                                    0.18       5.64 f
+  U1804/Y (INVX2_RVT)                                     0.08       5.73 r
+  U4263/Y (AND2X1_RVT)                                    0.16       5.89 r
+  U2376/Y (INVX1_RVT)                                     0.07       5.96 f
+  U4199/Y (OA22X1_RVT)                                    0.21       6.17 f
+  U3982/Y (NAND3X0_RVT)                                   0.16       6.33 r
+  U4952/Y (OR2X1_RVT)                                     0.18       6.50 r
+  U4997/Y (AND2X1_RVT)                                    0.14       6.64 r
+  U2273/Y (INVX0_RVT)                                     0.05       6.69 f
+  U4274/Y (OA21X1_RVT)                                    0.19       6.88 f
+  U4192/Y (AND2X1_RVT)                                    0.13       7.01 f
+  U4191/Y (NAND3X0_RVT)                                   0.08       7.10 r
+  U1484/Y (NAND3X0_RVT)                                   0.16       7.26 f
+  U3857/Y (NAND3X0_RVT)                                   0.18       7.44 r
+  U4805/Y (AND2X1_RVT)                                    0.18       7.62 r
+  U1553/Y (INVX1_RVT)                                     0.06       7.68 f
+  U3740/Y (OA21X1_RVT)                                    0.20       7.88 f
+  U1544/Y (NAND2X0_RVT)                                   0.22       8.11 r
+  U4129/Y (OA21X1_RVT)                                    0.23       8.34 r
+  U2198/Y (INVX1_RVT)                                     0.05       8.39 f
+  u_native_div/result_reg[5]/D (DFFX1_RVT)                0.00       8.39 f
+  data arrival time                                                  8.39
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/result_reg[5]/CLK (DFFX1_RVT)              0.00       5.80 r
+  library setup time                                     -0.16       5.64
+  data required time                                                 5.64
+  --------------------------------------------------------------------------
+  data required time                                                 5.64
+  data arrival time                                                 -8.39
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.75
+
+
+  Startpoint: u_native_div/norm_b_c_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/result_reg[2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_c_reg[3]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_c_reg[3]/Q (DFFX1_RVT)              0.35       0.35 f
+  U6095/Y (OR2X1_RVT)                                     0.20       0.55 f
+  U7325/Y (OR3X1_RVT)                                     0.22       0.77 f
+  U7326/Y (OA21X1_RVT)                                    0.20       0.97 f
+  U3405/Y (INVX1_RVT)                                     0.08       1.05 r
+  U7328/Y (NAND2X0_RVT)                                   0.07       1.12 f
+  U4976/Y (OA21X1_RVT)                                    0.19       1.31 f
+  U4939/Y (OAI22X2_RVT)                                   0.32       1.63 r
+  U1550/Y (INVX1_RVT)                                     0.06       1.69 f
+  U4184/Y (AND2X1_RVT)                                    0.13       1.81 f
+  U4956/Y (AO22X1_RVT)                                    0.23       2.04 f
+  U7354/Y (AND2X1_RVT)                                    0.15       2.19 f
+  U4186/Y (OA22X1_RVT)                                    0.18       2.37 f
+  U4185/Y (AO21X1_RVT)                                    0.22       2.59 f
+  U4651/Y (OA21X1_RVT)                                    0.21       2.79 f
+  U3944/Y (AND2X1_RVT)                                    0.15       2.95 f
+  U3942/Y (NAND2X0_RVT)                                   0.09       3.04 r
+  U4272/Y (AND3X1_RVT)                                    0.21       3.25 r
+  U2769/Y (NBUFFX2_RVT)                                   0.14       3.38 r
+  U4271/Y (NAND2X0_RVT)                                   0.08       3.46 f
+  U4270/Y (OA21X1_RVT)                                    0.18       3.64 f
+  U4269/Y (OA21X1_RVT)                                    0.18       3.83 f
+  U4056/Y (OAI22X2_RVT)                                   0.31       4.13 r
+  U4331/Y (AO21X1_RVT)                                    0.14       4.27 r
+  U3811/Y (AND2X1_RVT)                                    0.15       4.42 r
+  U2567/Y (INVX1_RVT)                                     0.06       4.48 f
+  U4311/Y (AND2X1_RVT)                                    0.15       4.64 f
+  U4346/Y (AO21X1_RVT)                                    0.21       4.85 f
+  U4345/Y (INVX2_RVT)                                     0.09       4.93 r
+  U4653/Y (NAND2X0_RVT)                                   0.12       5.05 f
+  U4466/Y (OA21X1_RVT)                                    0.25       5.30 f
+  U7440/Y (OA21X1_RVT)                                    0.17       5.47 f
+  U3928/Y (OA21X1_RVT)                                    0.18       5.64 f
+  U1804/Y (INVX2_RVT)                                     0.08       5.73 r
+  U4263/Y (AND2X1_RVT)                                    0.16       5.89 r
+  U2376/Y (INVX1_RVT)                                     0.07       5.96 f
+  U4199/Y (OA22X1_RVT)                                    0.21       6.17 f
+  U3982/Y (NAND3X0_RVT)                                   0.16       6.33 r
+  U4952/Y (OR2X1_RVT)                                     0.18       6.50 r
+  U4997/Y (AND2X1_RVT)                                    0.14       6.64 r
+  U2273/Y (INVX0_RVT)                                     0.05       6.69 f
+  U4274/Y (OA21X1_RVT)                                    0.19       6.88 f
+  U4192/Y (AND2X1_RVT)                                    0.13       7.01 f
+  U4191/Y (NAND3X0_RVT)                                   0.08       7.10 r
+  U1484/Y (NAND3X0_RVT)                                   0.16       7.26 f
+  U3857/Y (NAND3X0_RVT)                                   0.18       7.44 r
+  U4805/Y (AND2X1_RVT)                                    0.18       7.62 r
+  U1553/Y (INVX1_RVT)                                     0.06       7.68 f
+  U3740/Y (OA21X1_RVT)                                    0.20       7.88 f
+  U1544/Y (NAND2X0_RVT)                                   0.22       8.11 r
+  U4179/Y (OA21X1_RVT)                                    0.23       8.34 r
+  U1752/Y (INVX1_RVT)                                     0.05       8.39 f
+  u_native_div/result_reg[2]/D (DFFX1_RVT)                0.00       8.39 f
+  data arrival time                                                  8.39
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/result_reg[2]/CLK (DFFX1_RVT)              0.00       5.80 r
+  library setup time                                     -0.16       5.64
+  data required time                                                 5.64
+  --------------------------------------------------------------------------
+  data required time                                                 5.64
+  data arrival time                                                 -8.39
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.75
+
+
+  Startpoint: u_native_div/norm_b_c_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/result_reg[9]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_c_reg[3]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_c_reg[3]/Q (DFFX1_RVT)              0.35       0.35 f
+  U6095/Y (OR2X1_RVT)                                     0.20       0.55 f
+  U7325/Y (OR3X1_RVT)                                     0.22       0.77 f
+  U7326/Y (OA21X1_RVT)                                    0.20       0.97 f
+  U3405/Y (INVX1_RVT)                                     0.08       1.05 r
+  U7328/Y (NAND2X0_RVT)                                   0.07       1.12 f
+  U4976/Y (OA21X1_RVT)                                    0.19       1.31 f
+  U4939/Y (OAI22X2_RVT)                                   0.32       1.63 r
+  U1550/Y (INVX1_RVT)                                     0.06       1.69 f
+  U4184/Y (AND2X1_RVT)                                    0.13       1.81 f
+  U4956/Y (AO22X1_RVT)                                    0.23       2.04 f
+  U7354/Y (AND2X1_RVT)                                    0.15       2.19 f
+  U4186/Y (OA22X1_RVT)                                    0.18       2.37 f
+  U4185/Y (AO21X1_RVT)                                    0.22       2.59 f
+  U4651/Y (OA21X1_RVT)                                    0.21       2.79 f
+  U3944/Y (AND2X1_RVT)                                    0.15       2.95 f
+  U3942/Y (NAND2X0_RVT)                                   0.09       3.04 r
+  U4272/Y (AND3X1_RVT)                                    0.21       3.25 r
+  U2769/Y (NBUFFX2_RVT)                                   0.14       3.38 r
+  U4271/Y (NAND2X0_RVT)                                   0.08       3.46 f
+  U4270/Y (OA21X1_RVT)                                    0.18       3.64 f
+  U4269/Y (OA21X1_RVT)                                    0.18       3.83 f
+  U4056/Y (OAI22X2_RVT)                                   0.31       4.13 r
+  U4331/Y (AO21X1_RVT)                                    0.14       4.27 r
+  U3811/Y (AND2X1_RVT)                                    0.15       4.42 r
+  U2567/Y (INVX1_RVT)                                     0.06       4.48 f
+  U4311/Y (AND2X1_RVT)                                    0.15       4.64 f
+  U4346/Y (AO21X1_RVT)                                    0.21       4.85 f
+  U4345/Y (INVX2_RVT)                                     0.09       4.93 r
+  U4653/Y (NAND2X0_RVT)                                   0.12       5.05 f
+  U4466/Y (OA21X1_RVT)                                    0.25       5.30 f
+  U7440/Y (OA21X1_RVT)                                    0.17       5.47 f
+  U3928/Y (OA21X1_RVT)                                    0.18       5.64 f
+  U1804/Y (INVX2_RVT)                                     0.08       5.73 r
+  U4263/Y (AND2X1_RVT)                                    0.16       5.89 r
+  U2376/Y (INVX1_RVT)                                     0.07       5.96 f
+  U4199/Y (OA22X1_RVT)                                    0.21       6.17 f
+  U3982/Y (NAND3X0_RVT)                                   0.16       6.33 r
+  U4952/Y (OR2X1_RVT)                                     0.18       6.50 r
+  U4997/Y (AND2X1_RVT)                                    0.14       6.64 r
+  U2273/Y (INVX0_RVT)                                     0.05       6.69 f
+  U4274/Y (OA21X1_RVT)                                    0.19       6.88 f
+  U4192/Y (AND2X1_RVT)                                    0.13       7.01 f
+  U4191/Y (NAND3X0_RVT)                                   0.08       7.10 r
+  U1484/Y (NAND3X0_RVT)                                   0.16       7.26 f
+  U3857/Y (NAND3X0_RVT)                                   0.18       7.44 r
+  U4805/Y (AND2X1_RVT)                                    0.18       7.62 r
+  U4204/Y (NAND3X0_RVT)                                   0.13       7.75 f
+  U4203/Y (AND2X1_RVT)                                    0.20       7.94 f
+  U4202/Y (XNOR2X2_RVT)                                   0.21       8.15 f
+  U4201/Y (OA21X1_RVT)                                    0.18       8.34 f
+  U1754/Y (INVX1_RVT)                                     0.06       8.40 r
+  u_native_div/result_reg[9]/D (DFFX1_RVT)                0.00       8.40 r
+  data arrival time                                                  8.40
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/result_reg[9]/CLK (DFFX1_RVT)              0.00       5.80 r
+  library setup time                                     -0.15       5.65
+  data required time                                                 5.65
+  --------------------------------------------------------------------------
+  data required time                                                 5.65
+  data arrival time                                                 -8.40
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.75
+
+
+  Startpoint: u_native_div/norm_b_c_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/result_reg[7]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_c_reg[3]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_c_reg[3]/Q (DFFX1_RVT)              0.35       0.35 f
+  U6095/Y (OR2X1_RVT)                                     0.20       0.55 f
+  U7325/Y (OR3X1_RVT)                                     0.22       0.77 f
+  U7326/Y (OA21X1_RVT)                                    0.20       0.97 f
+  U3405/Y (INVX1_RVT)                                     0.08       1.05 r
+  U7328/Y (NAND2X0_RVT)                                   0.07       1.12 f
+  U4976/Y (OA21X1_RVT)                                    0.19       1.31 f
+  U4939/Y (OAI22X2_RVT)                                   0.32       1.63 r
+  U1550/Y (INVX1_RVT)                                     0.06       1.69 f
+  U4184/Y (AND2X1_RVT)                                    0.13       1.81 f
+  U4956/Y (AO22X1_RVT)                                    0.23       2.04 f
+  U7354/Y (AND2X1_RVT)                                    0.15       2.19 f
+  U4186/Y (OA22X1_RVT)                                    0.18       2.37 f
+  U4185/Y (AO21X1_RVT)                                    0.22       2.59 f
+  U4651/Y (OA21X1_RVT)                                    0.21       2.79 f
+  U3944/Y (AND2X1_RVT)                                    0.15       2.95 f
+  U3942/Y (NAND2X0_RVT)                                   0.09       3.04 r
+  U4272/Y (AND3X1_RVT)                                    0.21       3.25 r
+  U2769/Y (NBUFFX2_RVT)                                   0.14       3.38 r
+  U4271/Y (NAND2X0_RVT)                                   0.08       3.46 f
+  U4270/Y (OA21X1_RVT)                                    0.18       3.64 f
+  U4269/Y (OA21X1_RVT)                                    0.18       3.83 f
+  U4056/Y (OAI22X2_RVT)                                   0.31       4.13 r
+  U4331/Y (AO21X1_RVT)                                    0.14       4.27 r
+  U3811/Y (AND2X1_RVT)                                    0.15       4.42 r
+  U2567/Y (INVX1_RVT)                                     0.06       4.48 f
+  U4311/Y (AND2X1_RVT)                                    0.15       4.64 f
+  U4346/Y (AO21X1_RVT)                                    0.21       4.85 f
+  U4345/Y (INVX2_RVT)                                     0.09       4.93 r
+  U4653/Y (NAND2X0_RVT)                                   0.12       5.05 f
+  U4466/Y (OA21X1_RVT)                                    0.25       5.30 f
+  U7440/Y (OA21X1_RVT)                                    0.17       5.47 f
+  U3928/Y (OA21X1_RVT)                                    0.18       5.64 f
+  U1804/Y (INVX2_RVT)                                     0.08       5.73 r
+  U4263/Y (AND2X1_RVT)                                    0.16       5.89 r
+  U2376/Y (INVX1_RVT)                                     0.07       5.96 f
+  U4199/Y (OA22X1_RVT)                                    0.21       6.17 f
+  U3982/Y (NAND3X0_RVT)                                   0.16       6.33 r
+  U4952/Y (OR2X1_RVT)                                     0.18       6.50 r
+  U4997/Y (AND2X1_RVT)                                    0.14       6.64 r
+  U2273/Y (INVX0_RVT)                                     0.05       6.69 f
+  U4274/Y (OA21X1_RVT)                                    0.19       6.88 f
+  U4192/Y (AND2X1_RVT)                                    0.13       7.01 f
+  U4191/Y (NAND3X0_RVT)                                   0.08       7.10 r
+  U1484/Y (NAND3X0_RVT)                                   0.16       7.26 f
+  U3857/Y (NAND3X0_RVT)                                   0.18       7.44 r
+  U2239/Y (NAND3X0_RVT)                                   0.22       7.66 f
+  U2229/Y (INVX0_RVT)                                     0.17       7.82 r
+  U7637/Y (XNOR2X2_RVT)                                   0.23       8.06 f
+  U4524/Y (AND2X1_RVT)                                    0.14       8.19 f
+  U4523/Y (OAI22X1_RVT)                                   0.20       8.39 r
+  u_native_div/result_reg[7]/D (DFFX1_RVT)                0.00       8.39 r
+  data arrival time                                                  8.39
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/result_reg[7]/CLK (DFFX1_RVT)              0.00       5.80 r
+  library setup time                                     -0.15       5.65
+  data required time                                                 5.65
+  --------------------------------------------------------------------------
+  data required time                                                 5.65
+  data arrival time                                                 -8.39
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.74
+
+
+  Startpoint: u_native_div/norm_b_b_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/r2_c_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_b_reg[0]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_b_reg[0]/Q (DFFX1_RVT)              0.36       0.36 r
+  U4590/Y (AND2X1_RVT)                                    0.14       0.50 r
+  U3955/Y (OR2X1_RVT)                                     0.13       0.64 r
+  U4596/Y (NAND2X0_RVT)                                   0.07       0.71 f
+  U1463/Y (AO21X1_RVT)                                    0.15       0.86 f
+  U1462/Y (NAND3X0_RVT)                                   0.11       0.97 r
+  U1475/Y (NAND3X0_RVT)                                   0.18       1.15 f
+  U1474/Y (AND3X1_RVT)                                    0.25       1.39 f
+  U4600/Y (OR2X1_RVT)                                     0.14       1.54 f
+  U4599/Y (OA21X1_RVT)                                    0.17       1.71 f
+  U4021/Y (NAND3X0_RVT)                                   0.09       1.80 r
+  U4020/Y (AND2X1_RVT)                                    0.15       1.94 r
+  U4588/Y (OA21X1_RVT)                                    0.19       2.13 r
+  U4589/Y (NAND2X0_RVT)                                   0.10       2.23 f
+  U4765/Y (OA21X1_RVT)                                    0.19       2.42 f
+  U4619/Y (OA21X1_RVT)                                    0.16       2.58 f
+  U4365/Y (OA22X1_RVT)                                    0.25       2.83 f
+  U1447/Y (INVX2_RVT)                                     0.08       2.91 r
+  U4766/Y (OA21X1_RVT)                                    0.15       3.07 r
+  U3787/Y (NAND3X0_RVT)                                   0.13       3.19 f
+  U3786/Y (AND3X1_RVT)                                    0.22       3.42 f
+  U4063/Y (OR2X1_RVT)                                     0.15       3.57 f
+  U4030/Y (OA21X1_RVT)                                    0.16       3.73 f
+  U4511/Y (OA21X1_RVT)                                    0.19       3.92 f
+  U4369/Y (OA21X1_RVT)                                    0.23       4.14 f
+  U4047/Y (OR2X1_RVT)                                     0.17       4.32 f
+  U4046/Y (INVX1_RVT)                                     0.06       4.38 r
+  U4280/Y (AO22X1_RVT)                                    0.17       4.55 r
+  U3816/Y (OR2X2_RVT)                                     0.14       4.70 r
+  U3762/Y (NAND2X0_RVT)                                   0.10       4.79 f
+  U3760/Y (AOI21X1_RVT)                                   0.29       5.08 r
+  U4029/Y (OA21X1_RVT)                                    0.15       5.23 r
+  U4319/Y (OA21X1_RVT)                                    0.20       5.43 r
+  U3747/Y (INVX2_RVT)                                     0.07       5.50 f
+  U3672/Y (OR2X1_RVT)                                     0.18       5.68 f
+  U1427/Y (OA22X1_RVT)                                    0.18       5.87 f
+  U1426/Y (NAND3X0_RVT)                                   0.11       5.98 r
+  U1428/Y (NBUFFX2_RVT)                                   0.15       6.13 r
+  U4162/Y (AND2X1_RVT)                                    0.14       6.27 r
+  U4066/Y (INVX1_RVT)                                     0.05       6.32 f
+  U4159/Y (AOI21X1_RVT)                                   0.25       6.57 r
+  U3750/Y (OA21X1_RVT)                                    0.17       6.74 r
+  U3749/Y (INVX2_RVT)                                     0.07       6.80 f
+  U3755/Y (NAND2X0_RVT)                                   0.12       6.93 r
+  U4106/Y (NOR3X0_RVT)                                    0.24       7.16 f
+  U3855/Y (OR2X1_RVT)                                     0.13       7.30 f
+  U3854/Y (AO21X1_RVT)                                    0.20       7.50 f
+  U4237/Y (AO21X1_RVT)                                    0.21       7.71 f
+  U4233/Y (AO21X1_RVT)                                    0.23       7.93 f
+  U4232/Y (AND2X1_RVT)                                    0.20       8.13 f
+  U4387/Y (OA21X1_RVT)                                    0.22       8.35 f
+  u_native_div/r2_c_reg[0]/D (DFFX1_RVT)                  0.00       8.35 f
+  data arrival time                                                  8.35
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/r2_c_reg[0]/CLK (DFFX1_RVT)                0.00       5.80 r
+  library setup time                                     -0.17       5.63
+  data required time                                                 5.63
+  --------------------------------------------------------------------------
+  data required time                                                 5.63
+  data arrival time                                                 -8.35
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.72
+
+
+  Startpoint: u_native_div/norm_b_c_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/result_reg[6]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_c_reg[3]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_c_reg[3]/Q (DFFX1_RVT)              0.35       0.35 f
+  U6095/Y (OR2X1_RVT)                                     0.20       0.55 f
+  U7325/Y (OR3X1_RVT)                                     0.22       0.77 f
+  U7326/Y (OA21X1_RVT)                                    0.20       0.97 f
+  U3405/Y (INVX1_RVT)                                     0.08       1.05 r
+  U7328/Y (NAND2X0_RVT)                                   0.07       1.12 f
+  U4976/Y (OA21X1_RVT)                                    0.19       1.31 f
+  U4939/Y (OAI22X2_RVT)                                   0.32       1.63 r
+  U1550/Y (INVX1_RVT)                                     0.06       1.69 f
+  U4184/Y (AND2X1_RVT)                                    0.13       1.81 f
+  U4956/Y (AO22X1_RVT)                                    0.23       2.04 f
+  U7354/Y (AND2X1_RVT)                                    0.15       2.19 f
+  U4186/Y (OA22X1_RVT)                                    0.18       2.37 f
+  U4185/Y (AO21X1_RVT)                                    0.22       2.59 f
+  U4651/Y (OA21X1_RVT)                                    0.21       2.79 f
+  U2860/Y (OR2X1_RVT)                                     0.17       2.96 f
+  U4808/Y (OR2X1_RVT)                                     0.16       3.12 f
+  U4272/Y (AND3X1_RVT)                                    0.18       3.30 f
+  U2769/Y (NBUFFX2_RVT)                                   0.15       3.44 f
+  U4271/Y (NAND2X0_RVT)                                   0.11       3.55 r
+  U4270/Y (OA21X1_RVT)                                    0.18       3.73 r
+  U4269/Y (OA21X1_RVT)                                    0.17       3.90 r
+  U4056/Y (OAI22X2_RVT)                                   0.24       4.13 f
+  U4331/Y (AO21X1_RVT)                                    0.14       4.28 f
+  U3811/Y (AND2X1_RVT)                                    0.16       4.43 f
+  U2567/Y (INVX1_RVT)                                     0.08       4.51 r
+  U4311/Y (AND2X1_RVT)                                    0.15       4.67 r
+  U4346/Y (AO21X1_RVT)                                    0.19       4.85 r
+  U4345/Y (INVX2_RVT)                                     0.07       4.92 f
+  U4653/Y (NAND2X0_RVT)                                   0.16       5.08 r
+  U4466/Y (OA21X1_RVT)                                    0.22       5.30 r
+  U7440/Y (OA21X1_RVT)                                    0.15       5.46 r
+  U3928/Y (OA21X1_RVT)                                    0.17       5.62 r
+  U1804/Y (INVX2_RVT)                                     0.06       5.69 f
+  U4263/Y (AND2X1_RVT)                                    0.17       5.85 f
+  U2376/Y (INVX1_RVT)                                     0.08       5.94 r
+  U4199/Y (OA22X1_RVT)                                    0.17       6.11 r
+  U3982/Y (NAND3X0_RVT)                                   0.19       6.30 f
+  U4952/Y (OR2X1_RVT)                                     0.20       6.50 f
+  U4997/Y (AND2X1_RVT)                                    0.15       6.65 f
+  U2273/Y (INVX0_RVT)                                     0.06       6.72 r
+  U4274/Y (OA21X1_RVT)                                    0.17       6.89 r
+  U4192/Y (AND2X1_RVT)                                    0.12       7.01 r
+  U4191/Y (NAND3X0_RVT)                                   0.10       7.11 f
+  U1484/Y (NAND3X0_RVT)                                   0.14       7.25 r
+  U3857/Y (NAND3X0_RVT)                                   0.19       7.44 f
+  U4805/Y (AND2X1_RVT)                                    0.22       7.66 f
+  U1553/Y (INVX1_RVT)                                     0.08       7.74 r
+  U3740/Y (OA21X1_RVT)                                    0.18       7.92 r
+  U2208/Y (OR2X2_RVT)                                     0.17       8.09 r
+  U5032/Y (OR2X1_RVT)                                     0.13       8.22 r
+  U5031/Y (NAND3X0_RVT)                                   0.09       8.30 f
+  u_native_div/result_reg[6]/D (DFFX1_RVT)                0.00       8.30 f
+  data arrival time                                                  8.30
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/result_reg[6]/CLK (DFFX1_RVT)              0.00       5.80 r
+  library setup time                                     -0.22       5.58
+  data required time                                                 5.58
+  --------------------------------------------------------------------------
+  data required time                                                 5.58
+  data arrival time                                                 -8.30
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.72
+
+
+  Startpoint: u_native_div/norm_b_c_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/result_reg[11]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/norm_b_c_reg[3]/CLK (DFFX1_RVT)            0.00       0.00 r
+  u_native_div/norm_b_c_reg[3]/Q (DFFX1_RVT)              0.35       0.35 f
+  U6095/Y (OR2X1_RVT)                                     0.20       0.55 f
+  U7325/Y (OR3X1_RVT)                                     0.22       0.77 f
+  U7326/Y (OA21X1_RVT)                                    0.20       0.97 f
+  U3405/Y (INVX1_RVT)                                     0.08       1.05 r
+  U7328/Y (NAND2X0_RVT)                                   0.07       1.12 f
+  U4976/Y (OA21X1_RVT)                                    0.19       1.31 f
+  U4939/Y (OAI22X2_RVT)                                   0.32       1.63 r
+  U1550/Y (INVX1_RVT)                                     0.06       1.69 f
+  U4184/Y (AND2X1_RVT)                                    0.13       1.81 f
+  U4956/Y (AO22X1_RVT)                                    0.23       2.04 f
+  U7354/Y (AND2X1_RVT)                                    0.15       2.19 f
+  U4186/Y (OA22X1_RVT)                                    0.18       2.37 f
+  U4185/Y (AO21X1_RVT)                                    0.22       2.59 f
+  U4651/Y (OA21X1_RVT)                                    0.21       2.79 f
+  U3944/Y (AND2X1_RVT)                                    0.15       2.95 f
+  U3942/Y (NAND2X0_RVT)                                   0.09       3.04 r
+  U4272/Y (AND3X1_RVT)                                    0.21       3.25 r
+  U2769/Y (NBUFFX2_RVT)                                   0.14       3.38 r
+  U4271/Y (NAND2X0_RVT)                                   0.08       3.46 f
+  U4270/Y (OA21X1_RVT)                                    0.18       3.64 f
+  U4269/Y (OA21X1_RVT)                                    0.18       3.83 f
+  U4056/Y (OAI22X2_RVT)                                   0.31       4.13 r
+  U4331/Y (AO21X1_RVT)                                    0.14       4.27 r
+  U3811/Y (AND2X1_RVT)                                    0.15       4.42 r
+  U2567/Y (INVX1_RVT)                                     0.06       4.48 f
+  U4311/Y (AND2X1_RVT)                                    0.15       4.64 f
+  U4346/Y (AO21X1_RVT)                                    0.21       4.85 f
+  U4345/Y (INVX2_RVT)                                     0.09       4.93 r
+  U4653/Y (NAND2X0_RVT)                                   0.12       5.05 f
+  U4466/Y (OA21X1_RVT)                                    0.25       5.30 f
+  U7440/Y (OA21X1_RVT)                                    0.17       5.47 f
+  U3928/Y (OA21X1_RVT)                                    0.18       5.64 f
+  U1804/Y (INVX2_RVT)                                     0.08       5.73 r
+  U4263/Y (AND2X1_RVT)                                    0.16       5.89 r
+  U2376/Y (INVX1_RVT)                                     0.07       5.96 f
+  U4199/Y (OA22X1_RVT)                                    0.21       6.17 f
+  U3982/Y (NAND3X0_RVT)                                   0.16       6.33 r
+  U4952/Y (OR2X1_RVT)                                     0.18       6.50 r
+  U4997/Y (AND2X1_RVT)                                    0.14       6.64 r
+  U2273/Y (INVX0_RVT)                                     0.05       6.69 f
+  U4274/Y (OA21X1_RVT)                                    0.19       6.88 f
+  U4192/Y (AND2X1_RVT)                                    0.13       7.01 f
+  U4191/Y (NAND3X0_RVT)                                   0.08       7.10 r
+  U1484/Y (NAND3X0_RVT)                                   0.16       7.26 f
+  U3857/Y (NAND3X0_RVT)                                   0.18       7.44 r
+  U2239/Y (NAND3X0_RVT)                                   0.22       7.66 f
+  U4353/Y (NAND2X0_RVT)                                   0.24       7.90 r
+  U7674/Y (XNOR2X2_RVT)                                   0.25       8.15 f
+  U7675/Y (AO21X1_RVT)                                    0.20       8.35 f
+  u_native_div/result_reg[11]/D (DFFX1_RVT)               0.00       8.35 f
+  data arrival time                                                  8.35
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/result_reg[11]/CLK (DFFX1_RVT)             0.00       5.80 r
+  library setup time                                     -0.17       5.63
+  data required time                                                 5.63
+  --------------------------------------------------------------------------
+  data required time                                                 5.63
+  data arrival time                                                 -8.35
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.72
+
+
+  Startpoint: u_native_div/opb_r_reg[5]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/r1_b_reg[7]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/opb_r_reg[5]/CLK (DFFX1_RVT)               0.00       0.00 r
+  u_native_div/opb_r_reg[5]/Q (DFFX1_RVT)                 0.38       0.38 f
+  U4409/Y (OR2X1_RVT)                                     0.21       0.59 f
+  U4667/Y (AO21X1_RVT)                                    0.15       0.74 f
+  U1413/Y (INVX2_RVT)                                     0.07       0.81 r
+  U3848/Y (OR2X1_RVT)                                     0.13       0.93 r
+  U3374/Y (INVX0_RVT)                                     0.05       0.99 f
+  U3308/Y (NAND2X0_RVT)                                   0.12       1.10 r
+  U3158/Y (INVX1_RVT)                                     0.10       1.21 f
+  U4664/Y (AO22X1_RVT)                                    0.16       1.37 f
+  U5432/Y (OR3X2_RVT)                                     0.29       1.66 f
+  U5433/Y (INVX4_RVT)                                     0.11       1.78 r
+  U4674/Y (AND2X1_RVT)                                    0.14       1.92 r
+  U4673/Y (INVX1_RVT)                                     0.05       1.97 f
+  U4672/Y (AND2X1_RVT)                                    0.13       2.10 f
+  U4668/Y (AO21X1_RVT)                                    0.19       2.29 f
+  U4395/Y (AO21X1_RVT)                                    0.15       2.44 f
+  U2904/Y (INVX1_RVT)                                     0.09       2.53 r
+  U1597/Y (AO22X2_RVT)                                    0.26       2.79 r
+  U4663/Y (AND2X1_RVT)                                    0.17       2.96 r
+  U3988/Y (NAND3X0_RVT)                                   0.12       3.08 f
+  U3991/Y (OA21X1_RVT)                                    0.20       3.28 f
+  U1490/Y (OR2X1_RVT)                                     0.17       3.45 f
+  U1489/Y (NAND2X0_RVT)                                   0.13       3.58 r
+  U5026/Y (NBUFFX2_RVT)                                   0.15       3.74 r
+  U5469/Y (NOR2X0_RVT)                                    0.18       3.92 f
+  U4654/Y (OR3X1_RVT)                                     0.25       4.16 f
+  U5488/Y (NOR2X0_RVT)                                    0.21       4.37 r
+  U4751/Y (OA21X1_RVT)                                    0.18       4.55 r
+  U4750/Y (OA21X1_RVT)                                    0.17       4.72 r
+  U3795/Y (OA21X1_RVT)                                    0.17       4.89 r
+  U3794/Y (OR2X2_RVT)                                     0.16       5.05 r
+  U5576/Y (OAI22X1_RVT)                                   0.21       5.26 f
+  U1416/Y (NOR3X2_RVT)                                    0.31       5.56 r
+  U5621/Y (NAND2X0_RVT)                                   0.12       5.68 f
+  U5623/Y (OA21X1_RVT)                                    0.26       5.94 f
+  U2428/Y (INVX0_RVT)                                     0.07       6.01 r
+  U4067/Y (AOI21X1_RVT)                                   0.20       6.21 f
+  U5626/Y (OA21X1_RVT)                                    0.19       6.40 f
+  U5098/Y (INVX1_RVT)                                     0.11       6.51 r
+  U2366/Y (INVX0_RVT)                                     0.05       6.57 f
+  U4428/Y (NAND2X0_RVT)                                   0.09       6.66 r
+  U4745/Y (NAND3X0_RVT)                                   0.12       6.78 f
+  U1585/Y (AOI21X2_RVT)                                   0.24       7.02 r
+  U4873/Y (NOR2X0_RVT)                                    0.19       7.21 f
+  U4872/Y (OR2X1_RVT)                                     0.13       7.34 f
+  U4145/Y (OA21X1_RVT)                                    0.21       7.55 f
+  U4869/Y (OA21X1_RVT)                                    0.23       7.77 f
+  U4556/Y (OR2X2_RVT)                                     0.23       8.00 f
+  U3798/Y (OA22X1_RVT)                                    0.25       8.25 f
+  U4148/Y (NAND3X0_RVT)                                   0.09       8.34 r
+  u_native_div/r1_b_reg[7]/D (DFFX1_RVT)                  0.00       8.34 r
+  data arrival time                                                  8.34
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/r1_b_reg[7]/CLK (DFFX1_RVT)                0.00       5.80 r
+  library setup time                                     -0.17       5.63
+  data required time                                                 5.63
+  --------------------------------------------------------------------------
+  data required time                                                 5.63
+  data arrival time                                                 -8.34
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.71
+
+
+  Startpoint: u_native_div/opb_r_reg[5]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/r1_b_reg[2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/opb_r_reg[5]/CLK (DFFX1_RVT)               0.00       0.00 r
+  u_native_div/opb_r_reg[5]/Q (DFFX1_RVT)                 0.38       0.38 f
+  U4409/Y (OR2X1_RVT)                                     0.21       0.59 f
+  U4667/Y (AO21X1_RVT)                                    0.15       0.74 f
+  U1413/Y (INVX2_RVT)                                     0.07       0.81 r
+  U3848/Y (OR2X1_RVT)                                     0.13       0.93 r
+  U3374/Y (INVX0_RVT)                                     0.05       0.99 f
+  U3308/Y (NAND2X0_RVT)                                   0.12       1.10 r
+  U3158/Y (INVX1_RVT)                                     0.10       1.21 f
+  U4664/Y (AO22X1_RVT)                                    0.16       1.37 f
+  U5432/Y (OR3X2_RVT)                                     0.29       1.66 f
+  U5433/Y (INVX4_RVT)                                     0.11       1.78 r
+  U4674/Y (AND2X1_RVT)                                    0.14       1.92 r
+  U4673/Y (INVX1_RVT)                                     0.05       1.97 f
+  U4672/Y (AND2X1_RVT)                                    0.13       2.10 f
+  U4668/Y (AO21X1_RVT)                                    0.19       2.29 f
+  U4395/Y (AO21X1_RVT)                                    0.15       2.44 f
+  U2904/Y (INVX1_RVT)                                     0.09       2.53 r
+  U1597/Y (AO22X2_RVT)                                    0.26       2.79 r
+  U4663/Y (AND2X1_RVT)                                    0.17       2.96 r
+  U3988/Y (NAND3X0_RVT)                                   0.12       3.08 f
+  U3991/Y (OA21X1_RVT)                                    0.20       3.28 f
+  U1490/Y (OR2X1_RVT)                                     0.17       3.45 f
+  U1489/Y (NAND2X0_RVT)                                   0.13       3.58 r
+  U5026/Y (NBUFFX2_RVT)                                   0.15       3.74 r
+  U5469/Y (NOR2X0_RVT)                                    0.18       3.92 f
+  U4654/Y (OR3X1_RVT)                                     0.25       4.16 f
+  U5488/Y (NOR2X0_RVT)                                    0.21       4.37 r
+  U4751/Y (OA21X1_RVT)                                    0.18       4.55 r
+  U4750/Y (OA21X1_RVT)                                    0.17       4.72 r
+  U3795/Y (OA21X1_RVT)                                    0.17       4.89 r
+  U3794/Y (OR2X2_RVT)                                     0.16       5.05 r
+  U5569/Y (OAI22X1_RVT)                                   0.21       5.26 f
+  U3774/Y (OR3X1_RVT)                                     0.22       5.48 f
+  U5571/Y (INVX2_RVT)                                     0.09       5.57 r
+  U4551/Y (NOR2X0_RVT)                                    0.18       5.75 f
+  U5619/Y (OA21X1_RVT)                                    0.18       5.93 f
+  U1412/Y (INVX1_RVT)                                     0.06       5.99 r
+  U5620/Y (AOI21X1_RVT)                                   0.18       6.17 f
+  U5670/Y (OAI21X1_RVT)                                   0.32       6.48 r
+  U5672/Y (XOR2X2_RVT)                                    0.26       6.74 f
+  U4840/Y (OA22X1_RVT)                                    0.22       6.95 f
+  U4438/Y (NAND3X0_RVT)                                   0.15       7.10 r
+  U5681/Y (OR2X1_RVT)                                     0.18       7.27 r
+  U1411/Y (INVX1_RVT)                                     0.05       7.33 f
+  U5693/Y (OA21X1_RVT)                                    0.16       7.49 f
+  U4548/Y (OA21X1_RVT)                                    0.15       7.64 f
+  U5694/Y (OA21X1_RVT)                                    0.16       7.80 f
+  U1301/Y (OR2X1_RVT)                                     0.21       8.01 f
+  U7669/Y (OA22X1_RVT)                                    0.22       8.23 f
+  U7670/Y (NAND3X0_RVT)                                   0.10       8.33 r
+  u_native_div/r1_b_reg[2]/D (DFFX2_RVT)                  0.00       8.33 r
+  data arrival time                                                  8.33
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/r1_b_reg[2]/CLK (DFFX2_RVT)                0.00       5.80 r
+  library setup time                                     -0.18       5.62
+  data required time                                                 5.62
+  --------------------------------------------------------------------------
+  data required time                                                 5.62
+  data arrival time                                                 -8.33
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.71
+
+
+  Startpoint: u_native_div/opb_r_reg[5]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div/r1_b_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fpu_bf16_wrapper   35000                 saed32rvt_ss0p7v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div/opb_r_reg[5]/CLK (DFFX1_RVT)               0.00       0.00 r
+  u_native_div/opb_r_reg[5]/Q (DFFX1_RVT)                 0.38       0.38 f
+  U4409/Y (OR2X1_RVT)                                     0.21       0.59 f
+  U4667/Y (AO21X1_RVT)                                    0.15       0.74 f
+  U1413/Y (INVX2_RVT)                                     0.07       0.81 r
+  U3848/Y (OR2X1_RVT)                                     0.13       0.93 r
+  U3374/Y (INVX0_RVT)                                     0.05       0.99 f
+  U3308/Y (NAND2X0_RVT)                                   0.12       1.10 r
+  U3158/Y (INVX1_RVT)                                     0.10       1.21 f
+  U4664/Y (AO22X1_RVT)                                    0.16       1.37 f
+  U5432/Y (OR3X2_RVT)                                     0.29       1.66 f
+  U5433/Y (INVX4_RVT)                                     0.11       1.78 r
+  U4674/Y (AND2X1_RVT)                                    0.14       1.92 r
+  U4673/Y (INVX1_RVT)                                     0.05       1.97 f
+  U4672/Y (AND2X1_RVT)                                    0.13       2.10 f
+  U4668/Y (AO21X1_RVT)                                    0.19       2.29 f
+  U4395/Y (AO21X1_RVT)                                    0.15       2.44 f
+  U2904/Y (INVX1_RVT)                                     0.09       2.53 r
+  U1597/Y (AO22X2_RVT)                                    0.26       2.79 r
+  U4663/Y (AND2X1_RVT)                                    0.17       2.96 r
+  U3988/Y (NAND3X0_RVT)                                   0.12       3.08 f
+  U3991/Y (OA21X1_RVT)                                    0.20       3.28 f
+  U1490/Y (OR2X1_RVT)                                     0.17       3.45 f
+  U1489/Y (NAND2X0_RVT)                                   0.13       3.58 r
+  U5026/Y (NBUFFX2_RVT)                                   0.15       3.74 r
+  U5469/Y (NOR2X0_RVT)                                    0.18       3.92 f
+  U4654/Y (OR3X1_RVT)                                     0.25       4.16 f
+  U5488/Y (NOR2X0_RVT)                                    0.21       4.37 r
+  U4751/Y (OA21X1_RVT)                                    0.18       4.55 r
+  U4750/Y (OA21X1_RVT)                                    0.17       4.72 r
+  U3795/Y (OA21X1_RVT)                                    0.17       4.89 r
+  U3794/Y (OR2X2_RVT)                                     0.16       5.05 r
+  U5569/Y (OAI22X1_RVT)                                   0.21       5.26 f
+  U3774/Y (OR3X1_RVT)                                     0.22       5.48 f
+  U5571/Y (INVX2_RVT)                                     0.09       5.57 r
+  U4551/Y (NOR2X0_RVT)                                    0.18       5.75 f
+  U5619/Y (OA21X1_RVT)                                    0.18       5.93 f
+  U1412/Y (INVX1_RVT)                                     0.06       5.99 r
+  U5620/Y (AOI21X1_RVT)                                   0.18       6.17 f
+  U5670/Y (OAI21X1_RVT)                                   0.32       6.48 r
+  U5672/Y (XOR2X2_RVT)                                    0.26       6.74 f
+  U4840/Y (OA22X1_RVT)                                    0.22       6.95 f
+  U4438/Y (NAND3X0_RVT)                                   0.15       7.10 r
+  U5681/Y (OR2X1_RVT)                                     0.18       7.27 r
+  U1411/Y (INVX1_RVT)                                     0.05       7.33 f
+  U5693/Y (OA21X1_RVT)                                    0.16       7.49 f
+  U4548/Y (OA21X1_RVT)                                    0.15       7.64 f
+  U5694/Y (OA21X1_RVT)                                    0.16       7.80 f
+  U1301/Y (OR2X1_RVT)                                     0.21       8.01 f
+  U10106/Y (AND2X1_RVT)                                   0.15       8.16 f
+  U4558/Y (NOR2X0_RVT)                                    0.20       8.36 r
+  u_native_div/r1_b_reg[0]/D (DFFX1_RVT)                  0.00       8.36 r
+  data arrival time                                                  8.36
+
+  clock clk (rise edge)                                   6.00       6.00
+  clock network delay (ideal)                             0.00       6.00
+  clock uncertainty                                      -0.20       5.80
+  u_native_div/r1_b_reg[0]/CLK (DFFX1_RVT)                0.00       5.80 r
+  library setup time                                     -0.15       5.65
+  data required time                                                 5.65
+  --------------------------------------------------------------------------
+  data required time                                                 5.65
+  data arrival time                                                 -8.36
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -2.71
+
+
+1

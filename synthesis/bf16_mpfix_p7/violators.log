@@ -1,0 +1,56 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : fpu_bf16_wrapper
+Version: W-2024.09-SP5-4
+Date   : Sun Nov 29 04:20:16 2026
+****************************************
+
+
+   max_delay/setup ('clk' group)
+
+                             Required        Actual
+   Endpoint                 Path Delay     Path Delay        Slack
+   -----------------------------------------------------------------
+   u_native_div/r1_b_reg[7]/D
+                                6.62           6.83 f        -0.20  (VIOLATED)
+   u_native_div/r1_b_reg[5]/D
+                                6.62           6.81 f        -0.19  (VIOLATED)
+   u_native_div/r1_b_reg[6]/D
+                                6.64           6.83 r        -0.19  (VIOLATED)
+   u_native_div/r2_c_reg[7]/D
+                                6.62           6.76 f        -0.15  (VIOLATED)
+   u_native_div/r2_c_reg[6]/D
+                                6.62           6.75 f        -0.14  (VIOLATED)
+   u_native_div/q12_c_reg[15]/D
+                                6.63           6.66 f        -0.03  (VIOLATED)
+   u_native_div/r1_b_reg[4]/D
+                                6.62           6.64 f        -0.02  (VIOLATED)
+
+
+   max_transition
+
+                             Required        Actual
+   Net                      Transition     Transition        Slack
+   -----------------------------------------------------------------
+   u_native_div/r1_b[7]         0.21           0.23          -0.03  (VIOLATED)
+       PIN :   u_native_div/r1_b_reg[7]/Q
+                                0.21           0.23          -0.03  (VIOLATED)
+   n6736                        0.23           0.25          -0.01  (VIOLATED)
+       PIN :   u_native_div/r1_b_reg[3]/QN
+                                0.23           0.25          -0.01  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      2                  -0.04  
+
+   max_leakage_power
+
+                             Required        Actual
+   Design                   Leakage Power  Leakage Power     Slack
+   -----------------------------------------------------------------
+   fpu_bf16_wrapper             0.00       328185184.00   -328185184.00
+                                                                    (VIOLATED)
+
+
+1

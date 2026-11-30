@@ -1,0 +1,81 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-max_paths 1
+	-sort_by slack
+Design : fpu_bf16_wrapper
+Version: V-2023.12-SP5-4
+Date   : Sun Nov 29 04:29:00 2026
+****************************************
+
+
+  Startpoint: u_native_div_opb_r_reg_10_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_native_div_r1_b_reg_7_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_native_div_opb_r_reg_10_/CLK (DFFX1_RVT)              0.00       0.00 r
+  u_native_div_opb_r_reg_10_/QN (DFFX1_RVT)               0.28       0.28 r
+  U2610/Y (AND2X1_RVT)                                    0.15       0.43 r
+  U2520/Y (NAND3X0_RVT)                                   0.14       0.57 f
+  U2327/Y (OR2X1_RVT)                                     0.22       0.79 f
+  U2876/Y (OR2X2_RVT)                                     0.19       0.99 f
+  U2889/Y (AND2X1_RVT)                                    0.16       1.15 f
+  U2893/Y (AOI21X1_RVT)                                   0.25       1.40 r
+  U1580/Y (OR2X2_RVT)                                     0.13       1.53 r
+  U1579/Y (INVX4_RVT)                                     0.06       1.59 f
+  U1517/Y (INVX4_RVT)                                     0.10       1.69 r
+  U1417/Y (INVX8_RVT)                                     0.09       1.77 f
+  U4276/Y (OR2X2_RVT)                                     0.18       1.95 f
+  U1454/Y (OR2X2_RVT)                                     0.17       2.12 f
+  U1535/Y (INVX1_RVT)                                     0.08       2.20 r
+  U2517/Y (AND2X1_RVT)                                    0.11       2.31 r
+  U4383/Y (OA21X1_RVT)                                    0.15       2.47 r
+  U1455/Y (INVX1_RVT)                                     0.05       2.51 f
+  U2633/Y (AND2X1_RVT)                                    0.11       2.63 f
+  U2631/Y (NAND3X0_RVT)                                   0.08       2.71 r
+  U2634/Y (AO21X1_RVT)                                    0.16       2.87 r
+  U1512/Y (INVX1_RVT)                                     0.06       2.92 f
+  U1510/Y (NAND2X0_RVT)                                   0.09       3.01 r
+  U1511/Y (NAND2X0_RVT)                                   0.11       3.12 f
+  U2479/Y (AO22X1_RVT)                                    0.23       3.35 f
+  U4836/SO (HADDX1_RVT)                                   0.28       3.63 r
+  U4854/S (FADDX1_RVT)                                    0.36       3.99 f
+  U4859/S (FADDX1_RVT)                                    0.41       4.41 r
+  U4855/SO (HADDX1_RVT)                                   0.26       4.67 f
+  U2474/Y (AO22X1_RVT)                                    0.17       4.84 f
+  U1531/Y (INVX1_RVT)                                     0.07       4.91 r
+  U2485/Y (AND2X1_RVT)                                    0.13       5.04 r
+  U2483/Y (AO22X1_RVT)                                    0.17       5.21 r
+  U4899/CO (FADDX1_RVT)                                   0.22       5.43 r
+  U1748/CO (FADDX1_RVT)                                   0.24       5.67 r
+  U2644/Y (XOR3X2_RVT)                                    0.43       6.10 f
+  U2471/Y (NOR2X0_RVT)                                    0.21       6.31 r
+  U2472/Y (OA21X1_RVT)                                    0.14       6.45 r
+  U4921/Y (OA21X1_RVT)                                    0.15       6.61 r
+  U4942/Y (XOR2X2_RVT)                                    0.26       6.86 f
+  u_native_div_r1_b_reg_7_/D (DFFX1_RVT)                  0.00       6.86 f
+  data arrival time                                                  6.86
+
+  clock clk (rise edge)                                   7.25       7.25
+  clock network delay (ideal)                             0.00       7.25
+  clock reconvergence pessimism                           0.00       7.25
+  clock uncertainty                                      -0.20       7.05
+  u_native_div_r1_b_reg_7_/CLK (DFFX1_RVT)                           7.05 r
+  library setup time                                     -0.18       6.87
+  data required time                                                 6.87
+  ------------------------------------------------------------------------------
+  data required time                                                 6.87
+  data arrival time                                                 -6.86
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1
